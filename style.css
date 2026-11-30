@@ -937,6 +937,172 @@ body {
   color: var(--accent-gold); /* tiny gold touch */
 }
 
+/* ==========================================================================
+   PROFESSIONAL EXPERIENCE SECTION
+   ========================================================================== */
+.experience-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.experience-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  border: 1px solid var(--border-card);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(158, 197, 171, 0.4);
+  box-shadow: 0 12px 35px -10px rgba(5, 7, 18, 0.7);
+}
+
+.experience-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--accent-celadon), var(--accent-indigo));
+  border-radius: 4px 0 0 4px;
+}
+
+.experience-card:nth-child(2)::before {
+  background: linear-gradient(to bottom, var(--accent-gold), var(--accent-indigo));
+}
+
+.exp-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.exp-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.exp-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-celadon-light);
+  background: rgba(158, 197, 171, 0.1);
+  border: 1px solid rgba(158, 197, 171, 0.25);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  width: fit-content;
+}
+
+.exp-date-badge.gold {
+  color: var(--accent-gold-light);
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.25);
+}
+
+.gold-pulse {
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+}
+
+.exp-role-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.exp-company-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.exp-company {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exp-sep {
+  color: var(--text-muted);
+}
+
+.exp-location {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.exp-role-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.exp-role-icon-box.cyan {
+  background: rgba(158, 197, 171, 0.12);
+  color: var(--accent-celadon);
+  border: 1px solid rgba(158, 197, 171, 0.3);
+}
+
+.exp-role-icon-box.gold {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent-gold);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.exp-deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.exp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.exp-check {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.exp-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.exp-tech-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(158, 197, 171, 0.1);
+}
+
 /* THE TWO FEATURED PROJECTS SECTION */
 .two-projects-container {
   display: flex;
@@ -1587,6 +1753,75 @@ body {
 }
 
 /* HONORS & CERTIFICATIONS */
+.certs-subheading {
+  margin-bottom: 1.5rem;
+}
+.subheading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  background: rgba(20, 27, 54, 0.8);
+  border: 1px solid rgba(158, 197, 171, 0.25);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+.certs-quad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(158, 197, 171, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(5, 7, 18, 0.7);
+}
+
+.cert-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.cert-issuer {
+  font-size: 0.8rem;
+  color: var(--accent-celadon-light);
+  font-family: var(--font-mono);
+  margin-bottom: 0.85rem;
+}
+
+.cert-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.awards-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
 .honors-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2103,6 +2338,8 @@ body {
   }
   .about-grid,
   .skills-grid,
+  .certs-quad-grid,
+  .awards-dual-grid,
   .sandbox-container,
   .contact-card-wrapper {
     grid-template-columns: 1fr;
@@ -2110,6 +2347,9 @@ body {
   }
   .honors-grid {
     grid-template-columns: 1fr;
+  }
+  .exp-card-header {
+    flex-direction: column-reverse;
   }
   .academic-degree-card {
     flex-direction: column;

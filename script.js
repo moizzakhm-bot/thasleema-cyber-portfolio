@@ -192,19 +192,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const cliCommands = {
     'help': `
 <div class="tline"><span class="t-celadon">Available SOC Commands:</span></div>
+<div class="tline">  • <span class="t-command">skills</span>    : Display comprehensive 4-domain cybersecurity skill matrix</div>
+<div class="tline">  • <span class="t-command">exp</span>       : View professional experience & internships (DevOps & AI/ML)</div>
 <div class="tline">  • <span class="t-command">wazuh</span>     : View Wazuh SIEM server deployment & FIM configurations</div>
 <div class="tline">  • <span class="t-command">vault</span>     : Inspect HashiCorp Vault dynamic database credentials setup</div>
 <div class="tline">  • <span class="t-command">repos</span>     : List verified GitHub repositories for both cybersecurity projects</div>
 <div class="tline">  • <span class="t-command">fim-test</span>  : Simulate a real-time unauthorized file tampering check</div>
-<div class="tline">  • <span class="t-command">sc900</span>     : Verify Microsoft SC-900 Security Certification credentials</div>
-<div class="tline">  • <span class="t-command">skills</span>    : Display comprehensive cybersecurity defensive matrix</div>
+<div class="tline">  • <span class="t-command">certs</span>     : View verified certifications (SC-900, IIT Kharagpur, Cloud Storage)</div>
+<div class="tline">  • <span class="t-command">awards</span>    : View national hackathon Jury's Award & Google Cloud milestone</div>
 <div class="tline">  • <span class="t-command">status</span>    : Check current employment availability & Dubai location</div>
 <div class="tline">  • <span class="t-command">contact</span>   : View direct contact channels (Email, Phone, LinkedIn)</div>
 <div class="tline">  • <span class="t-command">cv</span>        : Open and download verified Curriculum Vitae (PDF)</div>
 <div class="tline">  • <span class="t-command">clear</span>     : Clear terminal console screen</div>
 `,
+    'skills': `
+<div class="tline"><span class="t-celadon">[+] DEFENSIVE ARSENAL & TECHNICAL SKILLS MATRIX:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Programming & Scripting:</strong><br>&nbsp;&nbsp;&nbsp;➜ Python, SQL, Bash Scripting, PowerShell</div>
+<div class="tline" style="margin-top:0.3rem;">2. <strong style="color:#ffffff;">Operating Systems & Networking:</strong><br>&nbsp;&nbsp;&nbsp;➜ Linux, Kali Linux, TCP/IP, DNS, SSL/TLS, IAM</div>
+<div class="tline" style="margin-top:0.3rem;">3. <strong style="color:#ffffff;">Cybersecurity & SIEM Tools:</strong><br>&nbsp;&nbsp;&nbsp;➜ Wazuh, Splunk, Nmap, Wireshark, Metasploit Framework, Nikto</div>
+<div class="tline" style="margin-top:0.3rem;">4. <strong style="color:#ffffff;">Cloud & Security Technologies:</strong><br>&nbsp;&nbsp;&nbsp;➜ Cloud Security, Microsoft Entra ID, HashiCorp Vault, OpenVAS</div>
+`,
+    'exp': `
+<div class="tline"><span class="t-celadon">[+] PROFESSIONAL EXPERIENCE / INTERNSHIPS:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Devops Intern</strong> &bull; Pace Wisdom Solutions Private Limited (04/2026 &ndash; 07/2026 | Mangalore, India)</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Received mentorship from senior engineers while working across core DevOps and security tooling.</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Presented a demo on Nginx to the team, covering capabilities and use cases (reverse proxy, load balancing, static serving).</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Delivered multiple hands-on projects &mdash; foundational labs and simulated client infrastructure automation.</div>
+<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">AI ML Intern</strong> &bull; Elevate Labs (01/2026 &ndash; 04/2026 | Bangalore, India)</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Implemented ML and deep learning models to solve problems through data-driven approaches.</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Worked with Python, and AI/ML technologies to build, train, test, and optimize solutions.</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Applied data preprocessing, model evaluation, and NLP techniques to improve model performance.</div>
+`,
+    'experience': `
+<div class="tline"><span class="t-celadon">[+] PROFESSIONAL EXPERIENCE / INTERNSHIPS:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Devops Intern</strong> &bull; Pace Wisdom Solutions Private Limited (04/2026 &ndash; 07/2026 | Mangalore, India)</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Received mentorship from senior engineers while working across core DevOps and security tooling.</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Presented a demo on Nginx to the team, covering capabilities and use cases (reverse proxy, load balancing, static serving).</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Delivered multiple hands-on projects &mdash; foundational labs and simulated client infrastructure automation.</div>
+<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">AI ML Intern</strong> &bull; Elevate Labs (01/2026 &ndash; 04/2026 | Bangalore, India)</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Implemented ML and deep learning models to solve problems through data-driven approaches.</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Worked with Python, and AI/ML technologies to build, train, test, and optimize solutions.</div>
+<div class="tline">&nbsp;&nbsp;&nbsp;• Applied data preprocessing, model evaluation, and NLP techniques to improve model performance.</div>
+`,
     'wazuh': `
-<div class="tline"><span class="t-celadon">[+] WAZUH SIEM ARCHITECTURE & FIM SPECS:</span></div>
+<div class="tline"><span class="t-celadon">[+] WAZUH SIEM &ndash; REAL-TIME THREAT DETECTION & ENDPOINT SECURITY:</span></div>
 <div class="tline">• Manager Node     : Ubuntu Server (Wazuh Manager 4.x + Wazuh Indexer)</div>
 <div class="tline">• Agent Node       : Windows Endpoint (Wazuh Agent with syscheck active)</div>
 <div class="tline">• Monitored Scope  : Real-time file integrity tracking on sensitive directories</div>
@@ -213,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="tline">• Public Repo      : <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
 `,
     'vault': `
-<div class="tline"><span class="t-command">[+] HASHICORP VAULT CENTRALIZED SECRETS MANAGEMENT:</span></div>
+<div class="tline"><span class="t-command">[+] CENTRALIZED SECRETS MANAGEMENT & DYNAMIC CREDENTIALS:</span></div>
 <div class="tline">• Engine Type      : Dynamic Database Secrets Engine (PostgreSQL)</div>
 <div class="tline">• Access Control   : HCL Access Control Lists (ACLs) & token-based policies</div>
 <div class="tline">• Credential Scope : Ephemeral, short-lived PostgreSQL database roles generated on-demand</div>
@@ -223,21 +254,35 @@ document.addEventListener('DOMContentLoaded', () => {
 `,
     'repos': `
 <div class="tline"><span class="t-celadon">[+] VERIFIED CYBERSECURITY GITHUB REPOSITORIES:</span></div>
-<div class="tline">1. <strong style="color:#ffffff;">Wazuh SIEM & FIM:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
-<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">HashiCorp Vault Dynamic Credentials:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
+<div class="tline">1. <strong style="color:#ffffff;">Wazuh SIEM &ndash; Real-Time Threat Detection & Endpoint Security Monitoring:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
+<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">Centralized Secrets Management & Dynamic Credentials using Hashicorp Vault:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
 `,
     'github': `
 <div class="tline"><span class="t-celadon">[+] VERIFIED CYBERSECURITY GITHUB REPOSITORIES:</span></div>
-<div class="tline">1. <strong style="color:#ffffff;">Wazuh SIEM & FIM:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
-<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">HashiCorp Vault Dynamic Credentials:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
+<div class="tline">1. <strong style="color:#ffffff;">Wazuh SIEM &ndash; Real-Time Threat Detection & Endpoint Security Monitoring:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
+<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">Centralized Secrets Management & Dynamic Credentials using Hashicorp Vault:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
 `,
     'fim-test': `
 <div class="tline"><span class="t-rose">[!] INITIATING SIMULATED FILE TAMPER TEST:</span></div>
-<div class="tline">1. Target file updated: C:\\monitored_directory\\app_env.conf</div>
-<div class="tline">2. Wazuh Agent recalculates SHA256: d5a7a9... (Mismatch with baseline)</div>
+<div class="tline">1. Target file updated: C:\\monitored_directory\\critical_config.conf</div>
+<div class="tline">2. Wazuh Agent recalculates SHA256: 9f86d0... (Mismatch with baseline)</div>
 <div class="tline">3. Event sent via TLS port 1514 to Ubuntu Wazuh Server</div>
 <div class="tline">4. Triggering Rule ID 550 [Severity 7: Integrity checksum changed]</div>
 <div class="tline"><span class="t-celadon">[✓] Alert indexed and dispatched to SOC Wazuh Dashboard.</span></div>
+`,
+    'certs': `
+<div class="tline"><span class="t-command">[+] CERTIFICATIONS & TECHNICAL TRAINING:</span></div>
+<div class="tline">• <strong style="color:#ffffff;">Microsoft SC-900:</strong> Security, Compliance, and Identity Fundamentals</div>
+<div class="tline">• <strong style="color:#ffffff;">Cybersecurity Fundamentals:</strong> Foundational Security & Defense Training</div>
+<div class="tline">• <strong style="color:#ffffff;">Cryptography and Network Security:</strong> IIT Kharagpur (AES, RSA, ECC, PKI, SHA-256)</div>
+<div class="tline">• <strong style="color:#ffffff;">Create a Secure Data Lake on Cloud Storage:</strong> Cloud Storage IAM & Data Encryption</div>
+`,
+    'certifications': `
+<div class="tline"><span class="t-command">[+] CERTIFICATIONS & TECHNICAL TRAINING:</span></div>
+<div class="tline">• <strong style="color:#ffffff;">Microsoft SC-900:</strong> Security, Compliance, and Identity Fundamentals</div>
+<div class="tline">• <strong style="color:#ffffff;">Cybersecurity Fundamentals:</strong> Foundational Security & Defense Training</div>
+<div class="tline">• <strong style="color:#ffffff;">Cryptography and Network Security:</strong> IIT Kharagpur (AES, RSA, ECC, PKI, SHA-256)</div>
+<div class="tline">• <strong style="color:#ffffff;">Create a Secure Data Lake on Cloud Storage:</strong> Cloud Storage IAM & Data Encryption</div>
 `,
     'sc900': `
 <div class="tline"><span class="t-command">[+] MICROSOFT CERTIFIED CREDENTIAL:</span></div>
@@ -245,18 +290,22 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="tline">• Validation Areas : Zero Trust, Threat Protection, IAM & Microsoft Entra, Cloud Governance</div>
 <div class="tline">• Status           : Active & Verified</div>
 `,
-    'skills': `
-<div class="tline"><span class="t-celadon">[+] CORE CYBERSECURITY COMPETENCIES:</span></div>
-<div class="tline">• SIEM & EDR       : Wazuh Manager & Agent, Sysmon, Windows Event Logs, FIM (syscheck)</div>
-<div class="tline">• Secrets & Auth   : HashiCorp Vault, Dynamic Database Credentials, ACL Policies, IAM</div>
-<div class="tline">• System Defense   : Linux (Ubuntu) Hardening, Bastion Jump Hosts, WireGuard VPN, Nginx TLS</div>
-<div class="tline">• Scripting & SOC  : Bash automation, Python for security scripts, Regex log decoders</div>
+    'awards': `
+<div class="tline"><span class="t-celadon">[+] NATIONAL HONORS & AWARDS:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Jury's Award:</strong> Yenepoya Deemed to be University, Mangalore (Project OMEGA 2025, 24-hr national hackathon)</div>
+<div class="tline">2. <strong style="color:#ffffff;">Arcade Trooper Milestone:</strong> Google Cloud Arcade Facilitator Program</div>
+`,
+    'honors': `
+<div class="tline"><span class="t-celadon">[+] NATIONAL HONORS & AWARDS:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Jury's Award:</strong> Yenepoya Deemed to be University, Mangalore (Project OMEGA 2025, 24-hr national hackathon)</div>
+<div class="tline">2. <strong style="color:#ffffff;">Arcade Trooper Milestone:</strong> Google Cloud Arcade Facilitator Program</div>
 `,
     'status': `
-<div class="tline"><span class="t-celadon">[*] CANDIDATE AVAILABILITY:</span></div>
-<div class="tline">• Candidate        : Thasleema Nasreen (Cybersecurity Analyst)</div>
-<div class="tline">• Location         : Dubai, United Arab Emirates</div>
-<div class="tline">• Notice Period    : Immediate Join</div>
+<div class="tline"><span class="t-celadon">[*] CANDIDATE STATUS & PROFILE:</span></div>
+<div class="tline">• Candidate        : Thasleema Nasreen (CyberSecurity Analyst Level 1)</div>
+<div class="tline">• Location         : Dubai, United Arab Emirates (Available Immediately)</div>
+<div class="tline">• Education        : B.E. Computer Science (IoT & Cyber Security) - CGPA 8.15</div>
+<div class="tline">• Certifications   : Microsoft SC-900, Cybersecurity Fundamentals, IIT Kharagpur Cryptography</div>
 <div class="tline">• Target Roles     : SOC Analyst, Cybersecurity Analyst, Security Operations Engineer</div>
 `,
     'contact': `
@@ -331,12 +380,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const projectDetails = {
     'wazuh': {
-      title: 'Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh',
+      title: 'Wazuh SIEM – Real-Time Threat Detection & Endpoint Security Monitoring',
       subtitle: 'SOC Operations • Endpoint Threat Monitoring • Real-Time File Integrity Monitoring (FIM)',
       html: `
 <div style="margin-bottom: 1.5rem;">
   <span class="pill pill-cyan" style="margin-bottom: 0.5rem;">SOC Implementation</span>
-  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh</h2>
+  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Wazuh SIEM &ndash; Real-Time Threat Detection &amp; Endpoint Security Monitoring</h2>
   <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #9ec5ab;">Ubuntu Server SIEM Hub &bull; Windows Endpoint Agent &bull; Real-Time FIM</div>
 </div>
 
@@ -388,12 +437,12 @@ document.addEventListener('DOMContentLoaded', () => {
 `
     },
     'vault': {
-      title: 'Centralized Secrets Management & Dynamic Credentials Using HashiCorp Vault',
+      title: 'Centralized Secrets Management & Dynamic Credentials using Hashicorp Vault',
       subtitle: 'DevSecOps • HashiCorp Vault • Dynamic Database Credentials • Zero Trust Architecture',
       html: `
 <div style="margin-bottom: 1.5rem;">
   <span class="pill pill-gold" style="margin-bottom: 0.5rem;">DevSecOps &amp; Secrets Governance</span>
-  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized Secrets Management &amp; Dynamic Credentials Using HashiCorp Vault</h2>
+  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized Secrets Management &amp; Dynamic Credentials using Hashicorp Vault</h2>
   <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #d4af37;">HashiCorp Vault &bull; PostgreSQL Secrets Engine &bull; Ephemeral Leases &bull; Automated Revocation</div>
 </div>
 
