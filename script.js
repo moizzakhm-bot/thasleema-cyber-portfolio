@@ -1,5 +1,6 @@
 /**
  * Thasleema Nasreen — Cybersecurity & SOC Portfolio JavaScript
+ * Palette: Midnight Indigo & Celadon with Delicate Touches of Gold
  * Interactive SOC Terminal, Threat Sandbox Simulator, Architecture Blueprints, Modals & Toast
  */
 
@@ -110,40 +111,40 @@ document.addEventListener('DOMContentLoaded', () => {
 <span style="color: #94a3b8;">Rule ID:</span> 550 (Severity Level 7)
 <span style="color: #94a3b8;">Description:</span> Integrity checksum changed for monitored file.
 
-<div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(244,63,94,0.3);">
-  <span style="color: #64748b;">Previous SHA256:</span> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855<br>
-  <span style="color: #00f2fe;">New SHA256:</span>      9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08<br>
-  <span style="color: #fbbf24;">Diff Indicator:</span>  Size changed (+128 bytes) | Ownership: NT AUTHORITY\\SYSTEM
+<div style="background: rgba(10,14,28,0.7); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(244,63,94,0.35);">
+  <span style="color: #8896ab;">Previous SHA256:</span> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855<br>
+  <span style="color: #9ec5ab;">New SHA256:</span>      9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08<br>
+  <span style="color: #f3d47c;">Diff Indicator:</span>  Size changed (+128 bytes) | Ownership: NT AUTHORITY\\SYSTEM
 </div>
 
-<span style="color: #34d399;">[✓] SOC Action:</span> Alert automatically dispatched to Wazuh Dashboard & ingested by correlation engine.
+<span style="color: #9ec5ab;">[✓] SOC Action:</span> Alert automatically dispatched to Wazuh Dashboard & ingested by correlation engine.
 `
     },
     'vault-request': {
       title: 'Event Monitor • HashiCorp Vault Audit Log [Dynamic PostgreSQL Credential]',
       badge: 'AUTH SUCCESS & LEASE ISSUED',
       content: `
-<div style="color: #10b981; font-weight: bold; margin-bottom: 0.5rem;">[+] VAULT DYNAMIC LEASE GENERATED: POSTGRESQL ENGINE</div>
+<div style="color: #d4af37; font-weight: bold; margin-bottom: 0.5rem;">[+] VAULT DYNAMIC LEASE GENERATED: POSTGRESQL ENGINE</div>
 <span style="color: #94a3b8;">Timestamp:</span> 2026-11-30T13:40:15.119Z
 <span style="color: #94a3b8;">Requester:</span> app-service-prod (Token: s.v3K891NmQx...)
 <span style="color: #94a3b8;">Policy Validated:</span> app-db-readonly-policy (Access Granted)
 <span style="color: #94a3b8;">Engine Path:</span> database/creds/readonly-role
 
-<div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(16,185,129,0.3);">
-  <span style="color: #00f2fe;">Lease ID:</span>       database/creds/readonly-role/h19f8a29b8c0...<br>
-  <span style="color: #34d399;">Generated User:</span> v-token-app-pg-48192a<br>
-  <span style="color: #fbbf24;">Ephemeral Pass:</span> 4k#8B9$mZ!2QpL9@<br>
-  <span style="color: #a78bfa;">Lease Duration:</span> 3600s (1 hour TTL - Renewable: false)
+<div style="background: rgba(10,14,28,0.7); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(212,175,55,0.35);">
+  <span style="color: #9ec5ab;">Lease ID:</span>       database/creds/readonly-role/h19f8a29b8c0...<br>
+  <span style="color: #c5e6d2;">Generated User:</span> v-token-app-pg-48192a<br>
+  <span style="color: #f3d47c;">Ephemeral Pass:</span> 4k#8B9$mZ!2QpL9@<br>
+  <span style="color: #818cf8;">Lease Duration:</span> 3600s (1 hour TTL - Renewable: false)
 </div>
 
-<span style="color: #34d399;">[✓] Zero Trust:</span> No permanent database password stored in code. Credential automatically revokes in 3600s.
+<span style="color: #9ec5ab;">[✓] Zero Trust:</span> No permanent database password stored in code. Credential automatically revokes in 3600s.
 `
     },
     'fim-create': {
       title: 'Event Monitor • Wazuh FIM Alert Feed [Unauthorized Drop]',
       badge: 'ALERT LEVEL 7 (NEW FILE)',
       content: `
-<div style="color: #f59e0b; font-weight: bold; margin-bottom: 0.5rem;">[!] ANOMALY: UNIDENTIFIED BINARY DROPPED IN MONITORED DIRECTORY</div>
+<div style="color: #d4af37; font-weight: bold; margin-bottom: 0.5rem;">[!] ANOMALY: UNIDENTIFIED BINARY DROPPED IN MONITORED DIRECTORY</div>
 <span style="color: #94a3b8;">Timestamp:</span> 2026-11-30T13:40:19.401Z
 <span style="color: #94a3b8;">Agent:</span> (001) - Windows-Endpoint-Prod (192.168.1.104)
 <span style="color: #94a3b8;">Monitored Path:</span> C:\\monitored_directory\\unknown_payload.exe
@@ -151,13 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
 <span style="color: #94a3b8;">Rule ID:</span> 554 (Severity Level 7)
 <span style="color: #94a3b8;">Description:</span> File added to the system directory.
 
-<div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(245,158,11,0.3);">
-  <span style="color: #64748b;">File Size:</span>      42,896 bytes<br>
-  <span style="color: #00f2fe;">SHA256:</span>         7d4b2e847c50a312e09ff7b8d4c6792341209b5ac1542f8832a874b899d21c33<br>
+<div style="background: rgba(10,14,28,0.7); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(212,175,55,0.35);">
+  <span style="color: #8896ab;">File Size:</span>      42,896 bytes<br>
+  <span style="color: #9ec5ab;">SHA256:</span>         7d4b2e847c50a312e09ff7b8d4c6792341209b5ac1542f8832a874b899d21c33<br>
   <span style="color: #ef4444;">Process Context:</span> Unknown parent process invocation via cmd.exe
 </div>
 
-<span style="color: #34d399;">[✓] Mitigation:</span> Incident logged. Hash queued for reputation analysis against VirusTotal / threat intelligence.
+<span style="color: #9ec5ab;">[✓] Mitigation:</span> Incident logged. Hash queued for reputation analysis against VirusTotal / threat intelligence.
 `
     }
   };
@@ -190,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cliCommands = {
     'help': `
-<div class="tline"><span class="t-cyan">Available SOC Commands:</span></div>
+<div class="tline"><span class="t-celadon">Available SOC Commands:</span></div>
 <div class="tline">  • <span class="t-command">wazuh</span>     : View Wazuh SIEM server deployment & FIM configurations</div>
 <div class="tline">  • <span class="t-command">vault</span>     : Inspect HashiCorp Vault dynamic database credentials setup</div>
 <div class="tline">  • <span class="t-command">fim-test</span>  : Simulate a real-time unauthorized file tampering check</div>
@@ -202,16 +203,16 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="tline">  • <span class="t-command">clear</span>     : Clear terminal console screen</div>
 `,
     'wazuh': `
-<div class="tline"><span class="t-emerald">[+] WAZUH SIEM ARCHITECTURE & FIM SPECS:</span></div>
+<div class="tline"><span class="t-celadon">[+] WAZUH SIEM ARCHITECTURE & FIM SPECS:</span></div>
 <div class="tline">• Manager Node     : Ubuntu Server (Wazuh Manager 4.x + Wazuh Indexer)</div>
 <div class="tline">• Agent Node       : Windows Endpoint (Wazuh Agent with syscheck active)</div>
 <div class="tline">• Monitored Scope  : Real-time file integrity tracking on sensitive directories</div>
 <div class="tline">• Checksum Hash    : SHA-256 and MD5 cryptographic baselines</div>
 <div class="tline">• Alert Rules      : Rule ID 550 (Modified), Rule ID 554 (Added), Level 7 alerts</div>
-<div class="tline">• Public Repo      : <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#00f2fe;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
+<div class="tline">• Public Repo      : <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
 `,
     'vault': `
-<div class="tline"><span class="t-emerald">[+] HASHICORP VAULT CENTRALIZED SECRETS MANAGEMENT:</span></div>
+<div class="tline"><span class="t-command">[+] HASHICORP VAULT CENTRALIZED SECRETS MANAGEMENT:</span></div>
 <div class="tline">• Engine Type      : Dynamic Database Secrets Engine (PostgreSQL)</div>
 <div class="tline">• Access Control   : HCL Access Control Lists (ACLs) & token policies</div>
 <div class="tline">• Credential Scope : Ephemeral database users provisioned on-demand</div>
@@ -224,37 +225,37 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="tline">2. Wazuh Agent recalculates SHA256: d5a7a9... (Mismatch with baseline)</div>
 <div class="tline">3. Event sent via TLS port 1514 to Ubuntu Wazuh Server</div>
 <div class="tline">4. Triggering Rule ID 550 [Severity 7: Integrity checksum changed]</div>
-<div class="tline"><span class="t-emerald">[✓] Alert indexed and dispatched to SOC Wazuh Dashboard.</span></div>
+<div class="tline"><span class="t-celadon">[✓] Alert indexed and dispatched to SOC Wazuh Dashboard.</span></div>
 `,
     'sc900': `
-<div class="tline"><span class="t-emerald">[+] MICROSOFT CERTIFIED CREDENTIAL:</span></div>
+<div class="tline"><span class="t-command">[+] MICROSOFT CERTIFIED CREDENTIAL:</span></div>
 <div class="tline">• Certification    : Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</div>
 <div class="tline">• Validation Areas : Zero Trust, Threat Protection, IAM & Microsoft Entra, Cloud Governance</div>
 <div class="tline">• Status           : Active & Verified</div>
 `,
     'skills': `
-<div class="tline"><span class="t-cyan">[+] CORE CYBERSECURITY COMPETENCIES:</span></div>
+<div class="tline"><span class="t-celadon">[+] CORE CYBERSECURITY COMPETENCIES:</span></div>
 <div class="tline">• SIEM & EDR       : Wazuh Manager & Agent, Sysmon, Windows Event Logs, FIM (syscheck)</div>
 <div class="tline">• Secrets & Auth   : HashiCorp Vault, Dynamic Database Credentials, ACL Policies, IAM</div>
 <div class="tline">• System Defense   : Linux (Ubuntu) Hardening, Bastion Jump Hosts, WireGuard VPN, Nginx TLS</div>
 <div class="tline">• Scripting & SOC  : Bash automation, Python for security scripts, Regex log decoders</div>
 `,
     'status': `
-<div class="tline"><span class="t-cyan">[*] CANDIDATE AVAILABILITY:</span></div>
+<div class="tline"><span class="t-celadon">[*] CANDIDATE AVAILABILITY:</span></div>
 <div class="tline">• Candidate        : Thasleema Nasreen (Cybersecurity Analyst)</div>
 <div class="tline">• Location         : Dubai, United Arab Emirates</div>
 <div class="tline">• Notice Period    : Immediate Join</div>
 <div class="tline">• Target Roles     : SOC Analyst, Cybersecurity Analyst, Security Operations Engineer</div>
 `,
     'contact': `
-<div class="tline"><span class="t-cyan">[*] DIRECT CONTACT CHANNELS:</span></div>
-<div class="tline">• Email            : <a href="mailto:thasleemanasreen19@gmail.com" style="color:#00f2fe;">thasleemanasreen19@gmail.com</a></div>
-<div class="tline">• Phone / WhatsApp : <a href="tel:+971558702460" style="color:#00f2fe;">+971 558702460</a></div>
-<div class="tline">• LinkedIn         : <a href="https://www.linkedin.com/in/thasleema-nasreen-508a49288" target="_blank" style="color:#00f2fe;">linkedin.com/in/thasleema-nasreen-508a49288</a></div>
-<div class="tline">• GitHub           : <a href="https://github.com/Thasleema-Nasreen" target="_blank" style="color:#00f2fe;">github.com/Thasleema-Nasreen</a></div>
+<div class="tline"><span class="t-celadon">[*] DIRECT CONTACT CHANNELS:</span></div>
+<div class="tline">• Email            : <a href="mailto:thasleemanasreen19@gmail.com" style="color:#9ec5ab;">thasleemanasreen19@gmail.com</a></div>
+<div class="tline">• Phone / WhatsApp : <a href="tel:+971558702460" style="color:#9ec5ab;">+971 558702460</a></div>
+<div class="tline">• LinkedIn         : <a href="https://www.linkedin.com/in/thasleema-nasreen-508a49288" target="_blank" style="color:#9ec5ab;">linkedin.com/in/thasleema-nasreen-508a49288</a></div>
+<div class="tline">• GitHub           : <a href="https://github.com/Thasleema-Nasreen" target="_blank" style="color:#9ec5ab;">github.com/Thasleema-Nasreen</a></div>
 `,
     'cv': `
-<div class="tline"><span class="t-emerald">[+] Triggering CV Preview...</span></div>
+<div class="tline"><span class="t-celadon">[+] Triggering CV Preview...</span></div>
 `
   };
 
@@ -302,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  tチップClick:
+  // Quick Chips
   tchips.forEach(chip => {
     chip.addEventListener('click', () => {
       const cmd = chip.getAttribute('data-cmd');
@@ -324,15 +325,15 @@ document.addEventListener('DOMContentLoaded', () => {
 <div style="margin-bottom: 1.5rem;">
   <span class="pill pill-cyan" style="margin-bottom: 0.5rem;">SOC Implementation</span>
   <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh</h2>
-  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #00f2fe;">Ubuntu Server SIEM Hub &bull; Windows Endpoint Agent &bull; Real-Time FIM</div>
+  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #9ec5ab;">Ubuntu Server SIEM Hub &bull; Windows Endpoint Agent &bull; Real-Time FIM</div>
 </div>
 
 <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
   This project establishes an enterprise-grade threat monitoring foundation using <strong>Wazuh SIEM</strong>. The architecture decouples data ingestion and threat correlation by running a dedicated Wazuh Manager on an Ubuntu Server while actively monitoring Windows endpoints using the Wazuh Agent.
 </p>
 
-<div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(0,242,254,0.2); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
-  <h4 style="color: #00f2fe; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
+<div style="background: rgba(10,14,28,0.6); border: 1px solid rgba(158,197,171,0.25); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
+  <h4 style="color: #9ec5ab; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
   <ul style="list-style: none; color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">
     <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">1. Centralized Wazuh Manager Deployment:</strong> Installed and configured Wazuh SIEM components (Wazuh Server, Filebeat, and Wazuh Indexer) on Ubuntu Server to serve as the unified security analysis cluster.</li>
     <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">2. Windows Endpoint Integration:</strong> Enrolled a Windows workstation endpoint using the Wazuh Agent over encrypted TLS (Port 1514). Integrated Windows Event Channels and Sysmon logs to detect malicious process spawns and suspicious network sockets.</li>
@@ -342,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <div style="margin-bottom: 1.75rem;">
   <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Configuration Snippet (ossec.conf FIM Block):</h4>
-  <pre style="background: #020617; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; color: #a5f3fc; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
+  <pre style="background: #070a16; border: 1px solid rgba(158,197,171,0.18); border-radius: 8px; padding: 1rem; color: #c5e6d2; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
 &lt;!-- File Integrity Monitoring Configuration --&gt;
 &lt;syscheck&gt;
   &lt;disabled&gt;no&lt;/disabled&gt;
@@ -359,8 +360,8 @@ document.addEventListener('DOMContentLoaded', () => {
   </pre>
 </div>
 
-<div style="background: rgba(0,242,254,0.06); border-left: 3px solid #00f2fe; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
-  <strong style="color: #00f2fe;">Threat Hunting Outcome:</strong>
+<div style="background: rgba(158,197,171,0.08); border-left: 3px solid #9ec5ab; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
+  <strong style="color: #9ec5ab;">Threat Hunting Outcome:</strong>
   <p style="color: #cbd5e1; font-size: 0.88rem; margin-top: 0.25rem;">
     Simulated attacks (tampering with configuration files and dropping malicious batch scripts) instantly generated high-severity alerts (Level 7) in the Wazuh Dashboard, providing forensic details such as user SID, file hash diffs, and exact timestamps.
   </p>
@@ -379,17 +380,17 @@ document.addEventListener('DOMContentLoaded', () => {
       subtitle: 'DevSecOps • HashiCorp Vault • Dynamic Database Credentials • Zero Trust Architecture',
       html: `
 <div style="margin-bottom: 1.5rem;">
-  <span class="pill pill-emerald" style="margin-bottom: 0.5rem;">DevSecOps Architecture</span>
+  <span class="pill pill-gold" style="margin-bottom: 0.5rem;">DevSecOps Architecture</span>
   <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized Secrets Management &amp; Dynamic Credentials</h2>
-  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #10b981;">HashiCorp Vault &bull; PostgreSQL Secrets Engine &bull; Ephemeral Leases</div>
+  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #d4af37;">HashiCorp Vault &bull; PostgreSQL Secrets Engine &bull; Ephemeral Leases</div>
 </div>
 
 <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
   Eliminated the critical vulnerability of static credentials stored in code repositories and configuration files by implementing a centralized <strong>HashiCorp Vault</strong> secrets management infrastructure. The system provisions dynamic, ephemeral credentials for PostgreSQL with granular access policies and automatic lease revocation.
 </p>
 
-<div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
-  <h4 style="color: #10b981; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
+<div style="background: rgba(10,14,28,0.6); border: 1px solid rgba(212,175,55,0.28); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
+  <h4 style="color: #d4af37; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
   <ul style="list-style: none; color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">
     <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">1. Centralized Vault Secrets Store:</strong> Deployed HashiCorp Vault to securely store app secrets and avoid keeping sensitive credentials directly in application configurations or environment files.</li>
     <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">2. Granular Auth & Access Policies:</strong> Implemented user authentication and access policies (HCL ACLs) to control who and what applications could access stored secrets based on authenticated identity.</li>
@@ -399,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <div style="margin-bottom: 1.75rem;">
   <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Vault Database Role & HCL ACL Policy:</h4>
-  <pre style="background: #020617; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; color: #a7f3d0; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
+  <pre style="background: #070a16; border: 1px solid rgba(212,175,55,0.2); border-radius: 8px; padding: 1rem; color: #f3d47c; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
 # 1. Configure Vault Database Role with SQL Creation Statement
 vault write database/roles/readonly-role \\
     db_name=postgresql \\
@@ -415,15 +416,15 @@ path "database/creds/readonly-role" {
   </pre>
 </div>
 
-<div style="background: rgba(16,185,129,0.06); border-left: 3px solid #10b981; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
-  <strong style="color: #10b981;">Security Posture Enhancement:</strong>
+<div style="background: rgba(212,175,55,0.08); border-left: 3px solid #d4af37; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
+  <strong style="color: #d4af37;">Security Posture Enhancement:</strong>
   <p style="color: #cbd5e1; font-size: 0.88rem; margin-top: 0.25rem;">
     Applications query Vault dynamically for credentials. When the 1-hour lease expires without renewal, Vault executes the revocation query on PostgreSQL, completely eradicating persistent credential exposure from the infrastructure.
   </p>
 </div>
 
 <div class="note-pill" style="font-size: 0.88rem; color: #94a3b8;">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
   <span>Core architecture live &bull; Extensible for additional project deep-dive specifications soon</span>
 </div>
 `
