@@ -214,10 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
     'vault': `
 <div class="tline"><span class="t-command">[+] HASHICORP VAULT CENTRALIZED SECRETS MANAGEMENT:</span></div>
 <div class="tline">• Engine Type      : Dynamic Database Secrets Engine (PostgreSQL)</div>
-<div class="tline">• Access Control   : HCL Access Control Lists (ACLs) & token policies</div>
-<div class="tline">• Credential Scope : Ephemeral database users provisioned on-demand</div>
-<div class="tline">• TTL Expiration   : 1-hour lease duration with automated database role revocation</div>
-<div class="tline">• Security Gain    : Eliminates 100% of static, hardcoded passwords in configurations</div>
+<div class="tline">• Access Control   : HCL Access Control Lists (ACLs) & token-based policies</div>
+<div class="tline">• Credential Scope : Ephemeral, short-lived PostgreSQL database roles generated on-demand</div>
+<div class="tline">• TTL Expiration   : 1-hour lease duration with automated database role revocation upon expiry</div>
+<div class="tline">• Security Impact  : Eliminates 100% of hardcoded passwords in application configurations & repos</div>
+<div class="tline">• Public Repo      : <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
 `,
     'fim-test': `
 <div class="tline"><span class="t-rose">[!] INITIATING SIMULATED FILE TAMPER TEST:</span></div>
@@ -376,32 +377,44 @@ document.addEventListener('DOMContentLoaded', () => {
 `
     },
     'vault': {
-      title: 'Centralized Secrets Management & Dynamic Credentials',
+      title: 'Centralized Secrets Management & Dynamic Credentials Using HashiCorp Vault',
       subtitle: 'DevSecOps • HashiCorp Vault • Dynamic Database Credentials • Zero Trust Architecture',
       html: `
 <div style="margin-bottom: 1.5rem;">
-  <span class="pill pill-gold" style="margin-bottom: 0.5rem;">DevSecOps Architecture</span>
-  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized Secrets Management &amp; Dynamic Credentials</h2>
-  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #d4af37;">HashiCorp Vault &bull; PostgreSQL Secrets Engine &bull; Ephemeral Leases</div>
+  <span class="pill pill-gold" style="margin-bottom: 0.5rem;">DevSecOps &amp; Secrets Governance</span>
+  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized Secrets Management &amp; Dynamic Credentials Using HashiCorp Vault</h2>
+  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #d4af37;">HashiCorp Vault &bull; PostgreSQL Secrets Engine &bull; Ephemeral Leases &bull; Automated Revocation</div>
 </div>
 
 <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
-  Eliminated the critical vulnerability of static credentials stored in code repositories and configuration files by implementing a centralized <strong>HashiCorp Vault</strong> secrets management infrastructure. The system provisions dynamic, ephemeral credentials for PostgreSQL with granular access policies and automatic lease revocation.
+  This project eliminates the widespread vulnerability of static credentials hardcoded in application configuration files, environment variables, and Git repositories. By deploying <strong>HashiCorp Vault</strong> as a centralized secrets broker, applications authenticate to dynamically generate temporary, least-privilege PostgreSQL database credentials that automatically expire and self-revoke.
 </p>
 
 <div style="background: rgba(10,14,28,0.6); border: 1px solid rgba(212,175,55,0.28); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
-  <h4 style="color: #d4af37; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
+  <h4 style="color: #d4af37; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Core Architecture Deliverables:</h4>
   <ul style="list-style: none; color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">
-    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">1. Centralized Vault Secrets Store:</strong> Deployed HashiCorp Vault to securely store app secrets and avoid keeping sensitive credentials directly in application configurations or environment files.</li>
-    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">2. Granular Auth & Access Policies:</strong> Implemented user authentication and access policies (HCL ACLs) to control who and what applications could access stored secrets based on authenticated identity.</li>
-    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">3. Dynamic PostgreSQL Credentials:</strong> Integrated PostgreSQL with Vault to generate temporary database credentials on-demand, reducing reliance on permanent database passwords.</li>
+    <li style="margin-bottom: 0.6rem;"><strong style="color: #fff;">1. Centralized HashiCorp Vault Server:</strong> Deployed and configured a secure Vault instance on Ubuntu Server to manage secrets lifecycles, enforce encryption-in-transit, and maintain an immutable security audit trail.</li>
+    <li style="margin-bottom: 0.6rem;"><strong style="color: #fff;">2. Granular HCL Access Control Policies:</strong> Implemented token-based authentication and strict HCL Access Control Lists (ACLs) enforcing the Principle of Least Privilege (PoLP). Applications only receive access to their specific secret namespaces.</li>
+    <li style="margin-bottom: 0.6rem;"><strong style="color: #fff;">3. Dynamic PostgreSQL Secrets Engine:</strong> Connected Vault to PostgreSQL via an administrative connection, enabling Vault to provision on-demand, unique user accounts per application instance with a strictly enforced 1-hour Time-to-Live (TTL).</li>
+    <li style="margin-bottom: 0.6rem;"><strong style="color: #fff;">4. Automated Lifecycle &amp; Role Revocation:</strong> When a credential lease expires without renewal, Vault connects to PostgreSQL, terminates active sessions, and drops the temporary database role, preventing credential reuse.</li>
   </ul>
 </div>
 
 <div style="margin-bottom: 1.75rem;">
-  <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Vault Database Role & HCL ACL Policy:</h4>
-  <pre style="background: #070a16; border: 1px solid rgba(212,175,55,0.2); border-radius: 8px; padding: 1rem; color: #f3d47c; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
-# 1. Configure Vault Database Role with SQL Creation Statement
+  <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Implementation Workflow &amp; Configuration:</h4>
+  <pre style="background: #070a16; border: 1px solid rgba(212,175,55,0.2); border-radius: 8px; padding: 1.15rem; color: #f3d47c; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto; line-height: 1.6;">
+# 1. Enable Vault Database Secrets Engine
+vault secrets enable database
+
+# 2. Configure Administrative Connection to PostgreSQL
+vault write database/config/postgresql \\
+    plugin_name=postgresql-database-plugin \\
+    connection_url="postgresql://{{username}}:{{password}}@localhost:5432/app_production?sslmode=disable" \\
+    allowed_roles="readonly-role,readwrite-role" \\
+    username="vaultadmin" \\
+    password="VaultAdminStrongPassword!"
+
+# 3. Define Dynamic Role with Templated SQL Creation & TTL
 vault write database/roles/readonly-role \\
     db_name=postgresql \\
     creation_statements="CREATE ROLE \\"{{name}}\\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'; \\
@@ -409,23 +422,28 @@ vault write database/roles/readonly-role \\
     default_ttl="1h" \\
     max_ttl="24h"
 
-# 2. Strict Least-Privilege Policy for Application Service
-path "database/creds/readonly-role" {
-  capabilities = ["read"]
-}
+# 4. Generate On-Demand Dynamic Database Credentials
+vault read database/creds/readonly-role
+# Output:
+#   lease_id: database/creds/readonly-role/h19f8a29b8c0...
+#   lease_duration: 3600s (1h)
+#   username: v-token-app-pg-48192a
+#   password: 4k#8B9$mZ!2QpL9@
   </pre>
 </div>
 
 <div style="background: rgba(212,175,55,0.08); border-left: 3px solid #d4af37; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
-  <strong style="color: #d4af37;">Security Posture Enhancement:</strong>
+  <strong style="color: #d4af37;">Zero-Trust Security Posture:</strong>
   <p style="color: #cbd5e1; font-size: 0.88rem; margin-top: 0.25rem;">
-    Applications query Vault dynamically for credentials. When the 1-hour lease expires without renewal, Vault executes the revocation query on PostgreSQL, completely eradicating persistent credential exposure from the infrastructure.
+    Because credentials are dynamically generated per session and automatically revoked upon TTL expiration, even if an attacker compromises server memory or reads configuration logs, the captured credentials will have already been purged from the database engine.
   </p>
 </div>
 
-<div class="note-pill" style="font-size: 0.88rem; color: #94a3b8;">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-  <span>Core architecture live &bull; Extensible for additional project deep-dive specifications soon</span>
+<div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+  <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" rel="noopener noreferrer" class="btn btn-cyber-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+    <span>Explore GitHub Repository &rarr;</span>
+  </a>
 </div>
 `
     }

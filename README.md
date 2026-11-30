@@ -14,8 +14,10 @@ An interactive, executive-grade cybersecurity portfolio showcasing real-world de
 
 ### Key Highlights:
 1. **Curated 2 Core Projects**:
-   - **Project 01**: *Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh* (Ubuntu Server SIEM Hub, Windows endpoint agent integration, real-time File Integrity Monitoring / `syscheck`, and MITRE ATT&CK taxonomy).
-   - **Project 02**: *Centralized Secrets Management & Dynamic Credentials* (HashiCorp Vault, PostgreSQL dynamic database engine, temporary role leasing with 1h TTL, least-privilege HCL policies).
+   - **Project 01**: *Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh* ([GitHub Repo](https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring))  
+     Ubuntu Server SIEM Hub, Windows endpoint agent integration, real-time File Integrity Monitoring (`syscheck`), cryptographic SHA-256 baseline auditing, and MITRE ATT&CK taxonomy mapping.
+   - **Project 02**: *Centralized Secrets Management & Dynamic Credentials Using HashiCorp Vault* ([GitHub Repo](https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault))  
+     HashiCorp Vault secrets broker, PostgreSQL dynamic database engine, temporary role leasing with 1-hour TTL, least-privilege HCL access policies, and automated role revocation upon expiry.
 2. **Interactive SOC Security Terminal (CLI Emulator)**:
    - Interactive commands: `wazuh`, `vault`, `fim-test`, `sc900`, `skills`, `status`, `contact`, `cv`, `help`.
 3. **Interactive Defense Architecture Blueprints**:
