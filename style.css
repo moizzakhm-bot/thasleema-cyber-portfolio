@@ -974,6 +974,38 @@ body {
   border-bottom: 1px solid var(--border-card);
   font-family: var(--font-mono);
   font-size: 0.82rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.repo-ribbon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(158, 197, 171, 0.25);
+  border-radius: var(--radius-sm);
+  color: var(--text-celadon);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.repo-ribbon-btn:hover {
+  background: rgba(158, 197, 171, 0.18);
+  border-color: var(--accent-celadon);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.project-card-secondary .repo-ribbon-btn {
+  border-color: rgba(212, 175, 55, 0.35);
+  color: var(--text-gold);
+}
+.project-card-secondary .repo-ribbon-btn:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--accent-gold);
+  color: #ffffff;
 }
 .project-num {
   font-weight: 700;

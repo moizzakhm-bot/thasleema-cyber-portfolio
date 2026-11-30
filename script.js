@@ -194,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="tline"><span class="t-celadon">Available SOC Commands:</span></div>
 <div class="tline">  • <span class="t-command">wazuh</span>     : View Wazuh SIEM server deployment & FIM configurations</div>
 <div class="tline">  • <span class="t-command">vault</span>     : Inspect HashiCorp Vault dynamic database credentials setup</div>
+<div class="tline">  • <span class="t-command">repos</span>     : List verified GitHub repositories for both cybersecurity projects</div>
 <div class="tline">  • <span class="t-command">fim-test</span>  : Simulate a real-time unauthorized file tampering check</div>
 <div class="tline">  • <span class="t-command">sc900</span>     : Verify Microsoft SC-900 Security Certification credentials</div>
 <div class="tline">  • <span class="t-command">skills</span>    : Display comprehensive cybersecurity defensive matrix</div>
@@ -219,6 +220,16 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="tline">• TTL Expiration   : 1-hour lease duration with automated database role revocation upon expiry</div>
 <div class="tline">• Security Impact  : Eliminates 100% of hardcoded passwords in application configurations & repos</div>
 <div class="tline">• Public Repo      : <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
+`,
+    'repos': `
+<div class="tline"><span class="t-celadon">[+] VERIFIED CYBERSECURITY GITHUB REPOSITORIES:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Wazuh SIEM & FIM:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
+<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">HashiCorp Vault Dynamic Credentials:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
+`,
+    'github': `
+<div class="tline"><span class="t-celadon">[+] VERIFIED CYBERSECURITY GITHUB REPOSITORIES:</span></div>
+<div class="tline">1. <strong style="color:#ffffff;">Wazuh SIEM & FIM:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#9ec5ab;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
+<div class="tline" style="margin-top:0.4rem;">2. <strong style="color:#ffffff;">HashiCorp Vault Dynamic Credentials:</strong><br>&nbsp;&nbsp;&nbsp;➜ <a href="https://github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault" target="_blank" style="color:#d4af37;text-decoration:underline;">github.com/Thasleema-Nasreen/Centralized-Secrets-Management-Dynamic-Credentials-using-Hashicorp-Vault</a></div>
 `,
     'fim-test': `
 <div class="tline"><span class="t-rose">[!] INITIATING SIMULATED FILE TAMPER TEST:</span></div>
