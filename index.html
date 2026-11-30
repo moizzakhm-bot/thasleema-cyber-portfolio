@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thasleema Nasreen | Cybersecurity Analyst &amp; Threat Detection Specialist</title>
+  <meta name="description" content="Official portfolio of Thasleema Nasreen — Cybersecurity Analyst specializing in Centralized SIEM Deployment (Wazuh), Endpoint Threat Detection &amp; File Integrity Monitoring (FIM), and Secrets Governance (HashiCorp Vault). SC-900 Certified. Dubai, UAE.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Favicon & Brand Icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#060B13">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-theme">
+
+  <!-- Cyber Grid Background & Ambient Shield Glows -->
+  <div class="cyber-bg-grid"></div>
+  <div class="ambient-glow ambient-glow-cyan"></div>
+  <div class="ambient-glow ambient-glow-violet"></div>
+  <div class="ambient-glow ambient-glow-emerald"></div>
+
+  <!-- Real-time Defense Status Ticker -->
+  <aside class="defense-ticker" aria-label="System Security Status">
+    <div class="ticker-content">
+      <span class="ticker-item"><span class="ticker-dot green"></span> SOC STATUS: OPERATIONAL</span>
+      <span class="ticker-item"><span class="ticker-dot cyan"></span> SIEM ENGINE: WAZUH ACTIVE</span>
+      <span class="ticker-item"><span class="ticker-dot green"></span> FIM AUDIT: REAL-TIME SURVEILLANCE</span>
+      <span class="ticker-item"><span class="ticker-dot cyan"></span> CREDENTIAL VAULT: DYNAMIC LEASING</span>
+      <span class="ticker-item"><span class="ticker-dot green"></span> COMPLIANCE: MICROSOFT SC-900</span>
+      <span class="ticker-item"><span class="ticker-dot cyan"></span> LOCATION: DUBAI, UAE (AVAILABLE IMMEDIATELY)</span>
+    </div>
+  </aside>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Home">
+        <div class="avatar-shield-wrap">
+          <img src="assets/thasleema.jpg" alt="Thasleema Nasreen" class="brand-avatar-mini" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80'">
+          <span class="shield-indicator" title="Active Defense Ready"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Thasleema Nasreen</span>
+          <span class="brand-sub">Cybersecurity Analyst &bull; SOC &amp; EDR</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Security Matrix</a></li>
+          <li><a href="#projects" class="nav-link">Projects <span class="badge-count">2</span></a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="#sandbox" class="nav-link">Threat Sandbox</a></li>
+          <li><a href="#terminal" class="nav-link">SOC Terminal</a></li>
+          <li><a href="#certs" class="nav-link">Honors</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm open-resume-btn" title="View &amp; Download Verified Resume">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span>View CV</span>
+        </button>
+        <a href="#contact" class="btn btn-cyber-primary btn-sm">
+          <span>Get in Touch</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Left Content -->
+          <div class="hero-content">
+            <div class="hero-badge-wrap">
+              <span class="pill pill-cyan">
+                <span class="pulsing-dot cyan-pulse"></span>
+                Dubai, UAE &bull; Available for Immediate Join
+              </span>
+              <span class="pill pill-emerald">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Microsoft SC-900 Certified
+              </span>
+            </div>
+
+            <h1 class="hero-title">
+              Detecting Endpoint Threats &amp; Fortifying Architectures with <span class="gradient-cyber-text">Zero-Trust Precision</span>
+            </h1>
+
+            <p class="hero-description">
+              Hello! I'm <strong>Thasleema Nasreen</strong>, a dedicated Computer Science graduate specializing in <strong>Internet of Things &amp; Cyber Security</strong>. I design proactive defense mechanisms, deploy centralized SIEM architectures with <strong>Wazuh</strong>, enforce real-time <strong>File Integrity Monitoring (FIM)</strong>, and eliminate credential exposure through <strong>HashiCorp Vault</strong> dynamic secrets. Committed to protecting enterprise perimeters from evolving attack vectors.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-cyber-primary">
+                <span>Explore 2 Core Projects</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="#sandbox" class="btn btn-cyber-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Live Threat Sandbox</span>
+              </a>
+              <button type="button" class="btn btn-cyber-glass open-resume-btn" title="View &amp; Download Verified Resume">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Curriculum Vitae</span>
+              </button>
+            </div>
+
+            <!-- Key Metric Strip -->
+            <div class="hero-metrics-strip">
+              <div class="metric-card">
+                <span class="metric-number">Wazuh SIEM</span>
+                <span class="metric-label">Centralized Telemetry</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-number">Real-Time FIM</span>
+                <span class="metric-label">File Integrity Auditing</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-number">Dynamic Auth</span>
+                <span class="metric-label">HashiCorp Vault &amp; DB TTL</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-number">8.15 CGPA</span>
+                <span class="metric-label">Cyber &amp; CS Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual / Security Shield Frame -->
+          <div class="hero-visual">
+            <div class="cyber-portrait-card">
+              <div class="portrait-scan-overlay">
+                <div class="scan-beam"></div>
+              </div>
+              
+              <div class="portrait-img-box">
+                <img src="assets/thasleema.jpg" alt="Thasleema Nasreen - Cybersecurity Analyst" class="portrait-photo" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80'">
+                <div class="portrait-footer-info">
+                  <div class="id-tag">THASLEEMA NASREEN &bull; ID #SEC-2026</div>
+                  <div class="status-tag"><span class="live-dot"></span> BLUE TEAM DEFENSE READY</div>
+                </div>
+              </div>
+
+              <!-- Floating Defense Chips -->
+              <div class="floating-chip chip-wazuh">
+                <div class="chip-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div>
+                  <div class="chip-title">Wazuh SIEM &amp; EDR</div>
+                  <div class="chip-sub">Ubuntu Server &bull; Win Agent</div>
+                </div>
+              </div>
+
+              <div class="floating-chip chip-vault">
+                <div class="chip-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <div>
+                  <div class="chip-title">HashiCorp Vault</div>
+                  <div class="chip-sub">Zero Hardcoded Secrets</div>
+                </div>
+              </div>
+
+              <div class="floating-chip chip-sc900">
+                <div class="chip-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div>
+                  <div class="chip-title">Microsoft SC-900</div>
+                  <div class="chip-sub">Cloud Security Certified</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Profile &amp; Security Vision</span>
+          <h2 class="section-title">Safeguarding Digital Assets Through Proactive Surveillance</h2>
+          <p class="section-desc">
+            Bridging rigorous computer engineering, cyber defense protocols, and automated telemetry to neutralize threats before they escalate.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          
+          <!-- Narrative Box -->
+          <div class="about-card-main">
+            <div class="cyber-quote-box">
+              <span class="quote-mark">“</span>
+              <p>True cybersecurity is never an afterthought or a reactive scramble. It is an intentional, zero-trust architecture where telemetry is continuous, endpoints are scrutinized, and credentials expire before adversaries can exploit them.</p>
+            </div>
+
+            <div class="about-story">
+              <p>
+                Based in <strong>Dubai, United Arab Emirates</strong>, I am a Cybersecurity Analyst and Computer Science Engineer (graduated with an 8.15 CGPA, specialized in <strong>IoT, Cyber Security, and Blockchain Technology</strong> from Yenepoya Institute of Technology).
+              </p>
+              <p>
+                My hands-on security work centers on real-world threat management: deploying the <strong>Wazuh SIEM</strong> platform across multi-OS environments, ingesting endpoint telemetry from Windows and Linux nodes, and engineering fine-grained <strong>File Integrity Monitoring (FIM)</strong> rules to catch tampering and unauthorized changes in real time.
+              </p>
+              <p>
+                In parallel, I focus on DevSecOps identity security—implementing <strong>HashiCorp Vault</strong> to eliminate hardcoded database credentials and enforcing short-lived, leased dynamic credentials for applications. As a <strong>Microsoft Certified SC-900</strong> specialist and national hackathon winner (Project OMEGA), I am ready to step directly into dynamic SOC, Security Engineering, or Cyber Defense teams in the UAE and worldwide.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Pillars of Defense -->
+          <div class="pillars-grid">
+            
+            <div class="pillar-card">
+              <div class="pillar-icon cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h3 class="pillar-title">SIEM &amp; Threat Detection</h3>
+              <p class="pillar-desc">Configuring centralized Wazuh server nodes, agent registration, log ingestion, and decoders for proactive alert correlation across endpoints.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <h3 class="pillar-title">File Integrity Monitoring (FIM)</h3>
+              <p class="pillar-desc">Real-time cryptographic checksum auditing (SHA-256/MD5) to catch unauthorized file creation, modifications, and deletions in critical system paths.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon violet">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+              </div>
+              <h3 class="pillar-title">Secrets &amp; Dynamic Credentials</h3>
+              <p class="pillar-desc">Deploying HashiCorp Vault to enforce Zero Trust, ephemeral PostgreSQL database credentials, and token-based RBAC policies with auto-revocation.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon rose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+              <h3 class="pillar-title">Incident Response &amp; Hardening</h3>
+              <p class="pillar-desc">Auditing security event logs, enforcing Linux OS hardening, Bastion jump boxes, WireGuard VPN tunneling, and Microsoft SC-900 compliance standards.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS MATRIX -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Defensive Arsenal</span>
+          <h2 class="section-title">Cybersecurity Competency Matrix</h2>
+          <p class="section-desc">
+            Technical proficiencies across SIEM architecture, endpoint telemetry, secrets governance, and system hardening.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          
+          <!-- Category 1: SIEM & Endpoint Security -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <div class="cat-icon cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div>
+                <h3 class="cat-title">SIEM &amp; Endpoint Detection</h3>
+                <span class="cat-sub">Centralized Monitoring &amp; Telemetry</span>
+              </div>
+            </div>
+
+            <div class="skill-tags">
+              <span class="tag">Wazuh SIEM</span>
+              <span class="tag">Wazuh Agent</span>
+              <span class="tag">File Integrity Monitoring (FIM)</span>
+              <span class="tag">Windows Event Logs</span>
+              <span class="tag">Sysmon Integration</span>
+              <span class="tag">Log Analysis &amp; Decoders</span>
+              <span class="tag">Rule Configuration</span>
+              <span class="tag">MITRE ATT&amp;CK Framework</span>
+              <span class="tag">Incident Triage</span>
+              <span class="tag">Alert Dashboards</span>
+            </div>
+
+            <div class="competency-box">
+              <span class="comp-label">Applied Security Highlights:</span>
+              <ul class="comp-list">
+                <li>Deployed Wazuh Manager on Ubuntu Server for centralized event collection</li>
+                <li>Configured real-time Windows file integrity alerting with cryptographic hashes</li>
+                <li>Mapped endpoint security alerts against standard MITRE ATT&amp;CK techniques</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Category 2: Identity, Secrets & DevSecOps -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <div class="cat-icon emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <div>
+                <h3 class="cat-title">Secrets &amp; Access Governance</h3>
+                <span class="cat-sub">HashiCorp Vault &amp; Zero Trust</span>
+              </div>
+            </div>
+
+            <div class="skill-tags">
+              <span class="tag">HashiCorp Vault</span>
+              <span class="tag">Dynamic DB Credentials</span>
+              <span class="tag">PostgreSQL Engine</span>
+              <span class="tag">Least Privilege (PoLP)</span>
+              <span class="tag">Token Authentication</span>
+              <span class="tag">Vault Access Policies (ACL)</span>
+              <span class="tag">Lease TTL &amp; Revocation</span>
+              <span class="tag">Secrets Elimination</span>
+              <span class="tag">Microsoft SC-900</span>
+              <span class="tag">IAM Governance</span>
+            </div>
+
+            <div class="competency-box">
+              <span class="comp-label">Applied Security Highlights:</span>
+              <ul class="comp-list">
+                <li>Configured Vault dynamic secret engines to eliminate permanent DB passwords</li>
+                <li>Enforced granular role policies controlling authenticated access to secret paths</li>
+                <li>Implemented automated lease expirations ensuring temporal privilege revocation</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Category 3: Perimeter, OS & Network Security -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <div class="cat-icon violet">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <div>
+                <h3 class="cat-title">Perimeter &amp; System Hardening</h3>
+                <span class="cat-sub">Linux, Bastions &amp; Network Defense</span>
+              </div>
+            </div>
+
+            <div class="skill-tags">
+              <span class="tag">Linux Hardening (Ubuntu)</span>
+              <span class="tag">Bastion Jump Hosts</span>
+              <span class="tag">SSH Key Governance</span>
+              <span class="tag">WireGuard VPN</span>
+              <span class="tag">Nginx Reverse Proxy</span>
+              <span class="tag">SSL / TLS Termination</span>
+              <span class="tag">AWS Security Groups</span>
+              <span class="tag">VPC Subnet Isolation</span>
+              <span class="tag">Firewall Rules (UFW / iptables)</span>
+              <span class="tag">Port Scanning Defense</span>
+            </div>
+
+            <div class="competency-box">
+              <span class="comp-label">Applied Security Highlights:</span>
+              <ul class="comp-list">
+                <li>Secured administrative entry points via hardened Bastion jump hosts</li>
+                <li>Isolated database clusters in private subnets with strict ingress whitelists</li>
+                <li>Hardened Nginx servers with modern cipher suites and TLS 1.3 encryption</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Category 4: Security Scripting & Telemetry -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <div class="cat-icon rose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+              </div>
+              <div>
+                <h3 class="cat-title">Scripting &amp; SOC Automation</h3>
+                <span class="cat-sub">Scripting, Parsers &amp; Audit Tools</span>
+              </div>
+            </div>
+
+            <div class="skill-tags">
+              <span class="tag">Bash Shell Scripting</span>
+              <span class="tag">Python for Security</span>
+              <span class="tag">Regex Log Parsing</span>
+              <span class="tag">Docker Security Scans</span>
+              <span class="tag">Prometheus Telemetry</span>
+              <span class="tag">Grafana Loki Logging</span>
+              <span class="tag">Automated Alert Hooks</span>
+              <span class="tag">API Integration</span>
+              <span class="tag">Audit Log Inspection</span>
+              <span class="tag">Git Version Control</span>
+            </div>
+
+            <div class="competency-box">
+              <span class="comp-label">Applied Security Highlights:</span>
+              <ul class="comp-list">
+                <li>Authored Bash scripts for automated agent installation and health checks</li>
+                <li>Utilized Python scripts to parse event structures and trigger notification webhooks</li>
+                <li>Container security inspection and multi-stage image minimization</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLY TWO FEATURED PROJECTS (AS REQUESTED) -->
+    <section id="projects" class="section-padding projects-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="header-badge-wrap">
+            <span class="pill pill-cyan">Featured Defense Implementations</span>
+          </div>
+          <h2 class="section-title">Core Cybersecurity Projects</h2>
+          <p class="section-desc">
+            Focused, hands-on security deployments demonstrating real-world threat detection, SIEM log correlation, endpoint file integrity monitoring, and zero-trust secrets management.
+          </p>
+        </div>
+
+        <div class="two-projects-container">
+          
+          <!-- PROJECT 1: WAZUH SIEM & FIM -->
+          <article class="featured-project-card project-card-primary" id="project-wazuh">
+            <div class="project-header-ribbon">
+              <span class="project-num">PROJECT 01 &bull; SOC &amp; EDR</span>
+              <span class="status-badge active"><span class="pulse-indicator"></span> VERIFIED REPO AVAILABLE</span>
+            </div>
+
+            <div class="project-main-content">
+              <div class="project-headline-wrap">
+                <h3 class="project-title">Centralized SIEM Deployment &amp; Endpoint Threat Detection Using Wazuh</h3>
+                <span class="project-role-tag">SIEM Architecture &bull; Endpoint Detection &bull; File Integrity Monitoring (FIM)</span>
+              </div>
+
+              <p class="project-description">
+                Engineered an end-to-end centralized security monitoring infrastructure using the Wazuh open-source SIEM platform to gain full-spectrum visibility across hybrid server and endpoint environments. Deployed the Wazuh server architecture on an Ubuntu Linux Server to act as the centralized log correlation engine, threat detection hub, and security operations dashboard.
+              </p>
+
+              <!-- Three Core Deliverables from User Prompt -->
+              <div class="deliverables-box">
+                <div class="deliverable-item">
+                  <div class="check-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="deliverable-text">
+                    <strong>Centralized SIEM on Ubuntu Server:</strong> Deployed Wazuh SIEM on Ubuntu Server to establish centralized security monitoring, rules-based event correlation, and real-time threat detection.
+                  </div>
+                </div>
+
+                <div class="deliverable-item">
+                  <div class="check-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="deliverable-text">
+                    <strong>Windows Endpoint Telemetry Integration:</strong> Integrated a Windows endpoint running the Wazuh Agent with the manager for continuous log collection, Windows Security event analysis, and system activity telemetry.
+                  </div>
+                </div>
+
+                <div class="deliverable-item">
+                  <div class="check-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="deliverable-text">
+                    <strong>Real-Time File Integrity Monitoring (FIM):</strong> Configured real-time File Integrity Monitoring (syscheck) to detect unauthorized file creation, modification, and deletion in critical system directories, generating immediate high-severity alerts on the Wazuh Dashboard.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Technical Metrics & Highlights -->
+              <div class="tech-metrics-grid">
+                <div class="metric-pill">
+                  <span class="m-val">SHA-256 / MD5</span>
+                  <span class="m-lbl">Cryptographic Hash Verification</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-val">Real-Time</span>
+                  <span class="m-lbl">Unauthorized Tampering Alerts</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-val">MITRE ATT&amp;CK</span>
+                  <span class="m-lbl">Tactics &amp; Techniques Mapped</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-val">Multi-OS</span>
+                  <span class="m-lbl">Ubuntu Server + Windows Node</span>
+                </div>
+              </div>
+
+              <!-- Tech Stack Tags -->
+              <div class="tech-stack-row">
+                <span class="tech-badge">Wazuh SIEM</span>
+                <span class="tech-badge">Ubuntu Server</span>
+                <span class="tech-badge">Windows Endpoint</span>
+                <span class="tech-badge">Wazuh Agent</span>
+                <span class="tech-badge">File Integrity Monitoring (FIM)</span>
+                <span class="tech-badge">Syscheck</span>
+                <span class="tech-badge">Windows Event Logs</span>
+                <span class="tech-badge">Wazuh Dashboard</span>
+                <span class="tech-badge">SOC Alerting</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="project-actions-row">
+                <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" rel="noopener noreferrer" class="btn btn-cyber-primary" title="Explore GitHub Repository">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  <span>View GitHub Repository &rarr;</span>
+                </a>
+                <button type="button" class="btn btn-cyber-outline inspect-project-btn" data-project="wazuh">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Inspect Technical Architecture &amp; Alerts</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: HASHICORP VAULT & DYNAMIC SECRETS -->
+          <article class="featured-project-card project-card-secondary" id="project-vault">
+            <div class="project-header-ribbon">
+              <span class="project-num">PROJECT 02 &bull; DEVSECOPS &amp; ZERO TRUST</span>
+              <span class="status-badge in-progress"><span class="pulse-indicator emerald"></span> SECRETS &amp; ACCESS GOVERNANCE</span>
+            </div>
+
+            <div class="project-main-content">
+              <div class="project-headline-wrap">
+                <h3 class="project-title">Centralized Secrets Management &amp; Dynamic Credentials</h3>
+                <span class="project-role-tag">Identity Governance &bull; HashiCorp Vault &bull; Ephemeral Database Roles</span>
+              </div>
+
+              <p class="project-description">
+                Implemented a centralized, identity-driven secrets management architecture using HashiCorp Vault to enforce the principle of least privilege (PoLP) and establish a Zero-Trust credential workflow. Addressed the critical vulnerability of hardcoded database passwords by provisioning on-demand, time-limited dynamic database credentials with automated revocation.
+              </p>
+
+              <!-- Three Core Deliverables from User Prompt -->
+              <div class="deliverables-box">
+                <div class="deliverable-item">
+                  <div class="check-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="deliverable-text">
+                    <strong>Centralized Vault Secrets Storage:</strong> Deployed HashiCorp Vault to securely store app secrets and avoid keeping sensitive credentials directly in application configurations or repository code.
+                  </div>
+                </div>
+
+                <div class="deliverable-item">
+                  <div class="check-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="deliverable-text">
+                    <strong>Granular Auth &amp; Access Policies:</strong> Implemented user authentication and access policies (HCL ACLs) to strictly control who and what applications could access stored secrets based on verified identity.
+                  </div>
+                </div>
+
+                <div class="deliverable-item">
+                  <div class="check-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="deliverable-text">
+                    <strong>Dynamic PostgreSQL Database Credentials:</strong> Integrated PostgreSQL with Vault to generate temporary database credentials with configurable TTLs, reducing reliance on permanent, high-risk database passwords.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Technical Metrics & Highlights -->
+              <div class="tech-metrics-grid">
+                <div class="metric-pill">
+                  <span class="m-val">Zero Passwords</span>
+                  <span class="m-lbl">No Hardcoded App Secrets</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-val">Dynamic TTL</span>
+                  <span class="m-lbl">Automated Credential Revocation</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-val">Granular ACLs</span>
+                  <span class="m-lbl">Token-Based Identity Verification</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-val">Full Audit Log</span>
+                  <span class="m-lbl">Complete Access Traceability</span>
+                </div>
+              </div>
+
+              <!-- Tech Stack Tags -->
+              <div class="tech-stack-row">
+                <span class="tech-badge">HashiCorp Vault</span>
+                <span class="tech-badge">PostgreSQL Database</span>
+                <span class="tech-badge">Dynamic Credentials Engine</span>
+                <span class="tech-badge">Access Control Lists (ACL)</span>
+                <span class="tech-badge">Lease Management &amp; TTL</span>
+                <span class="tech-badge">Zero Trust Security</span>
+                <span class="tech-badge">Token Authentication</span>
+                <span class="tech-badge">Secrets Rotation</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="project-actions-row">
+                <button type="button" class="btn btn-cyber-primary inspect-project-btn" data-project="vault">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Inspect Vault Architecture &amp; Policy Flow</span>
+                </button>
+                <div class="note-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  <span>Core Implementation Ready &bull; Additional project details being added soon</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SECURITY ARCHITECTURE BLUEPRINTS -->
+    <section id="architecture" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">System Topologies &amp; Data Flows</span>
+          <h2 class="section-title">Interactive Defense Architectures</h2>
+          <p class="section-desc">
+            Explore topological diagrams detailing how security telemetry travels from endpoints to SIEM dashboards and how dynamic credentials flow securely through Vault.
+          </p>
+        </div>
+
+        <div class="arch-container">
+          <div class="arch-controls-bar">
+            <div class="arch-title-display">
+              <span class="topology-badge">TOPOLOGY VIEW</span>
+              <h3 id="archTitle">1. Wazuh SIEM &amp; File Integrity Monitoring (FIM) Data Pipeline</h3>
+              <p id="archDescription">
+                Windows Endpoint runs Wazuh Agent with syscheck enabled. Cryptographic file hashes and Windows Event logs stream over encrypted TLS to Wazuh Manager on Ubuntu Server, which evaluates rules and triggers high-severity alerts in the Wazuh Dashboard.
+              </p>
+            </div>
+
+            <div class="arch-tabs">
+              <button type="button" class="arch-tab-btn active" data-target="wazuh-flow">1. Wazuh SIEM &amp; FIM Flow</button>
+              <button type="button" class="arch-tab-btn" data-target="vault-flow">2. HashiCorp Vault Dynamic Credentials</button>
+              <button type="button" class="arch-tab-btn" data-target="zero-trust">3. Zero-Trust Infrastructure Hardening</button>
+            </div>
+          </div>
+
+          <div class="arch-stage">
+            
+            <!-- Flow 1: Wazuh SIEM & FIM -->
+            <div class="diagram-canvas active" id="diagram-wazuh-flow">
+              <div class="flow-row">
+                <div class="cyber-node node-windows">
+                  <div class="node-status-bar"><span class="node-dot"></span> ENDPOINT</div>
+                  <div class="node-icon">💻</div>
+                  <div class="node-name">Windows Endpoint</div>
+                  <div class="node-detail">Wazuh Agent &bull; Syscheck (FIM)<br>Windows Event Logs &bull; Sysmon</div>
+                </div>
+
+                <div class="cyber-connector">
+                  <div class="connector-line"></div>
+                  <div class="connector-label">Encrypted TLS Port 1514</div>
+                  <div class="connector-arrow">➔</div>
+                </div>
+
+                <div class="cyber-node node-wazuh">
+                  <div class="node-status-bar"><span class="node-dot cyan"></span> SIEM ENGINE</div>
+                  <div class="node-icon">🛡️</div>
+                  <div class="node-name">Wazuh Server (Ubuntu)</div>
+                  <div class="node-detail">Analysis Engine &bull; Rule Decoders<br>Cryptographic Checksum Diff</div>
+                </div>
+
+                <div class="cyber-connector">
+                  <div class="connector-line"></div>
+                  <div class="connector-label">Alert Indexing</div>
+                  <div class="connector-arrow">➔</div>
+                </div>
+
+                <div class="cyber-node node-dashboard">
+                  <div class="node-status-bar"><span class="node-dot rose"></span> ALERT DISPATCH</div>
+                  <div class="node-icon">📊</div>
+                  <div class="node-name">Wazuh Dashboard</div>
+                  <div class="node-detail">Real-Time FIM Tamper Alert<br>Rule ID 550 / Severity Level 7</div>
+                </div>
+              </div>
+
+              <div class="flow-callout">
+                <span class="callout-label">Threat Detection Mechanism:</span>
+                <span>When a file under <code>C:\monitored_directory</code> is modified, Wazuh calculates the new SHA-256 hash, compares it with the baseline DB, flags the discrepancy, and dispatches an instant security incident alert to the SOC dashboard.</span>
+              </div>
+            </div>
+
+            <!-- Flow 2: Vault Dynamic DB Credentials -->
+            <div class="diagram-canvas" id="diagram-vault-flow">
+              <div class="flow-row">
+                <div class="cyber-node node-app">
+                  <div class="node-status-bar"><span class="node-dot emerald"></span> APPLICATION</div>
+                  <div class="node-icon">⚙️</div>
+                  <div class="node-name">Application Service</div>
+                  <div class="node-detail">Needs DB Connection<br>No Hardcoded Secrets</div>
+                </div>
+
+                <div class="cyber-connector">
+                  <div class="connector-line"></div>
+                  <div class="connector-label">1. Auth with AppRole/Token</div>
+                  <div class="connector-arrow">➔</div>
+                </div>
+
+                <div class="cyber-node node-vault">
+                  <div class="node-status-bar"><span class="node-dot green"></span> SECRETS VAULT</div>
+                  <div class="node-icon">🔐</div>
+                  <div class="node-name">HashiCorp Vault</div>
+                  <div class="node-detail">Evaluates ACL Policy<br>Database Secrets Engine Active</div>
+                </div>
+
+                <div class="cyber-connector">
+                  <div class="connector-line"></div>
+                  <div class="connector-label">2. Generates Ephemeral User</div>
+                  <div class="connector-arrow">➔</div>
+                </div>
+
+                <div class="cyber-node node-postgres">
+                  <div class="node-status-bar"><span class="node-dot cyan"></span> DATABASE</div>
+                  <div class="node-icon">🗄️</div>
+                  <div class="node-name">PostgreSQL DB</div>
+                  <div class="node-detail">Temporary Role Created<br>Revoked Automatically after TTL (1h)</div>
+                </div>
+              </div>
+
+              <div class="flow-callout">
+                <span class="callout-label">Zero-Trust Credential Lifecycle:</span>
+                <span>The app never stores a static password. Vault provisions a short-lived user (e.g. <code>v-app-temp-49102</code>) valid only for 60 minutes. If an adversary dumps configuration files, no credentials exist to steal.</span>
+              </div>
+            </div>
+
+            <!-- Flow 3: Zero-Trust Network Hardening -->
+            <div class="diagram-canvas" id="diagram-zero-trust">
+              <div class="flow-row">
+                <div class="cyber-node node-ingress">
+                  <div class="node-status-bar"><span class="node-dot rose"></span> UNTRUSTED</div>
+                  <div class="node-icon">🌐</div>
+                  <div class="node-name">External Ingress</div>
+                  <div class="node-detail">Internet Traffic &bull; Ingress Scans<br>WAF &bull; TLS 1.3 Inspection</div>
+                </div>
+
+                <div class="cyber-connector">
+                  <div class="connector-line"></div>
+                  <div class="connector-label">Strict Ingress Rules</div>
+                  <div class="connector-arrow">➔</div>
+                </div>
+
+                <div class="cyber-node node-bastion">
+                  <div class="node-status-bar"><span class="node-dot violet"></span> JUMP GATEWAY</div>
+                  <div class="node-icon">🛡️</div>
+                  <div class="node-name">Secured Bastion Host</div>
+                  <div class="node-detail">SSH Key Authentication<br>WireGuard Encrypted VPN</div>
+                </div>
+
+                <div class="cyber-connector">
+                  <div class="connector-line"></div>
+                  <div class="connector-label">Isolated Subnet</div>
+                  <div class="connector-arrow">➔</div>
+                </div>
+
+                <div class="cyber-node node-internal">
+                  <div class="node-status-bar"><span class="node-dot emerald"></span> PROTECTED ZONE</div>
+                  <div class="node-icon">🏢</div>
+                  <div class="node-name">Private Application Tier</div>
+                  <div class="node-detail">Wazuh Server &bull; Vault Cluster<br>Zero Direct Public Internet Access</div>
+                </div>
+              </div>
+
+              <div class="flow-callout">
+                <span class="callout-label">Defense-in-Depth Principle:</span>
+                <span>Administrative SSH access is strictly funneled through key-authenticated Bastion jump servers. Internal workloads communicate exclusively over isolated VPC subnets with ingress firewalls and audit logging.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE THREAT DETECTION & FIM SANDBOX (INTERACTIVE COMPONENT) -->
+    <section id="sandbox" class="section-padding sandbox-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Live Interactive Simulation</span>
+          <h2 class="section-title">SOC Threat Detection &amp; Secrets Sandbox</h2>
+          <p class="section-desc">
+            Test real-world security events in real-time. Trigger an unauthorized file tamper to watch Wazuh FIM alert logic fire, or request an ephemeral Vault database credential.
+          </p>
+        </div>
+
+        <div class="sandbox-container">
+          <div class="sandbox-controls">
+            <h3 class="sandbox-h3">Select Security Event to Simulate:</h3>
+            <div class="simulation-btns">
+              <button type="button" class="sim-btn active" data-sim="fim-modify">
+                <span class="sim-icon">⚠️</span>
+                <div class="sim-text">
+                  <strong>Simulate File Tampering (FIM)</strong>
+                  <span>Modify sensitive configuration file</span>
+                </div>
+              </button>
+
+              <button type="button" class="sim-btn" data-sim="vault-request">
+                <span class="sim-icon">🔑</span>
+                <div class="sim-text">
+                  <strong>Request Dynamic DB Credential</strong>
+                  <span>Issue ephemeral PostgreSQL user via Vault</span>
+                </div>
+              </button>
+
+              <button type="button" class="sim-btn" data-sim="fim-create">
+                <span class="sim-icon">🚨</span>
+                <div class="sim-text">
+                  <strong>Unauthorized File Creation</strong>
+                  <span>Detect drops in critical system directory</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="sandbox-display">
+            <div class="sandbox-terminal-header">
+              <div class="st-dots">
+                <span class="st-dot red"></span>
+                <span class="st-dot yellow"></span>
+                <span class="st-dot green"></span>
+              </div>
+              <div class="st-title" id="sandboxTitle">Event Monitor &bull; Wazuh FIM Alert Feed</div>
+              <span class="st-badge" id="sandboxBadge">RULE TRIGGERED</span>
+            </div>
+
+            <div class="sandbox-body" id="sandboxConsole">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SOC TERMINAL CLI -->
+    <section id="terminal" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Analyst Command Center</span>
+          <h2 class="section-title">Interactive SOC Security Terminal</h2>
+          <p class="section-desc">
+            Interact with Thasleema's security workstation CLI emulator. Run commands to query SIEM rules, Vault credentials, credentials, and honors.
+          </p>
+        </div>
+
+        <div class="terminal-container">
+          <div class="terminal-bar">
+            <div class="term-dots">
+              <span class="term-dot red"></span>
+              <span class="term-dot yellow"></span>
+              <span class="term-dot green"></span>
+            </div>
+            <div class="term-session-name">thasleema@sec-ops-dubai: ~ (zsh / wazuh-agent)</div>
+            <div class="term-quick-chips">
+              <button type="button" class="tchip" data-cmd="help">help</button>
+              <button type="button" class="tchip" data-cmd="wazuh">wazuh</button>
+              <button type="button" class="tchip" data-cmd="vault">vault</button>
+              <button type="button" class="tchip" data-cmd="fim-test">fim-test</button>
+              <button type="button" class="tchip" data-cmd="sc900">sc900</button>
+              <button type="button" class="tchip" data-cmd="skills">skills</button>
+              <button type="button" class="tchip" data-cmd="status">status</button>
+              <button type="button" class="tchip" data-cmd="cv">cv</button>
+              <button type="button" class="tchip" data-cmd="clear">clear</button>
+            </div>
+          </div>
+
+          <div class="terminal-screen" id="terminalScreen">
+            <div class="terminal-output" id="terminalOutput">
+              <div class="tline info">
+                <span class="t-cyan">[*]</span> Connected to SOC Workstation [Node: DXB-SEC-NODE-01 | Region: Dubai, UAE].
+              </div>
+              <div class="tline info">
+                <span class="t-emerald">[+]</span> Wazuh SIEM Daemon: Active (Running). FIM Syscheck: Operational.
+              </div>
+              <div class="tline">
+                Type <span class="t-command">help</span> or click the buttons above to query defensive configurations.
+              </div>
+            </div>
+
+            <div class="terminal-input-line">
+              <span class="t-prompt">thasleema@sec-ops:~$</span>
+              <input type="text" id="terminalInput" class="terminal-cmd-input" placeholder="Type a command (e.g. 'wazuh', 'vault', 'fim-test')..." autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS, EDUCATION & HONORS -->
+    <section id="certs" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Credentials &amp; Recognition</span>
+          <h2 class="section-title">Certifications, Honors &amp; Education</h2>
+          <p class="section-desc">
+            Verified security credentials and national hackathon recognition validating engineering rigor.
+          </p>
+        </div>
+
+        <div class="honors-grid">
+          
+          <!-- Certification 1: SC-900 -->
+          <div class="honor-card">
+            <div class="honor-icon-box emerald">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="honor-details">
+              <span class="pill pill-emerald" style="margin-bottom: 0.5rem;">Microsoft Certified</span>
+              <h3 class="honor-title">Security, Compliance, and Identity Fundamentals (SC-900)</h3>
+              <div class="honor-issuer">Microsoft &bull; Verified Credential</div>
+              <p class="honor-desc">
+                Certified in cloud security governance, Microsoft Defender, zero-trust security architecture, Azure Active Directory / Entra ID identity protection, and compliance frameworks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Honor 2: Project OMEGA Hackathon -->
+          <div class="honor-card">
+            <div class="honor-icon-box cyan">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            </div>
+            <div class="honor-details">
+              <span class="pill pill-cyan" style="margin-bottom: 0.5rem;">National 1st Place</span>
+              <h3 class="honor-title">Jury's Award — Project OMEGA (2025)</h3>
+              <div class="honor-issuer">National-Level 24-Hour Hackathon &bull; Yenepoya University</div>
+              <p class="honor-desc">
+                Awarded 1st place Jury's Award at a competitive 24-hour national hackathon for engineering an innovative, scalable, and secure architecture designed for robust real-world production.
+              </p>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7317438803994910721/" target="_blank" rel="noopener noreferrer" class="honor-link">
+                View Recognition on LinkedIn &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Honor 3: Google Cloud Arcade -->
+          <div class="honor-card">
+            <div class="honor-icon-box violet">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <div class="honor-details">
+              <span class="pill pill-violet" style="margin-bottom: 0.5rem;">Cloud Excellence</span>
+              <h3 class="honor-title">Arcade Trooper Milestone Recognition</h3>
+              <div class="honor-issuer">Google Cloud Arcade Program</div>
+              <p class="honor-desc">
+                Recognized by Google Cloud for hands-on technical problem solving, cloud infrastructure provisioning, and completing intensive architectural security and scalability quests.
+              </p>
+              <a href="https://www.linkedin.com/posts/thasleema-nasreen-508a49288_googlecloud-arcadetrooper-cloudjourney-activity-7357293825830084610-fy_V?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEXr-5gB_RtFr3mn14KTnE8D3ZIDY-CNVXA" target="_blank" rel="noopener noreferrer" class="honor-link">
+                View Google Cloud Milestone on LinkedIn &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Academic Degree Banner -->
+        <div class="academic-degree-card">
+          <div class="degree-main">
+            <div class="degree-badge-line">
+              <span class="pill pill-cyan">Bachelor of Engineering (B.E.)</span>
+              <span class="degree-dates">10/2022 &ndash; 08/2026</span>
+            </div>
+            <h3 class="degree-title">Computer Science Engineering (CSE)</h3>
+            <div class="degree-school">Yenepoya Institute of Technology &bull; Mangalore</div>
+            <div class="degree-specialization">
+              <strong>Official Specialization:</strong> Internet of Things (IoT) &amp; Cyber Security, including Blockchain Technology
+            </div>
+          </div>
+          <div class="degree-gpa-box">
+            <div class="gpa-number">8.15</div>
+            <div class="gpa-label">Cumulative GPA / 10.0</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT & HIRE ME SECTION -->
+    <section id="contact" class="section-padding contact-section">
+      <div class="container">
+        <div class="contact-card-wrapper">
+          
+          <!-- Contact Left: Information & Quick Copy -->
+          <div class="contact-info-col">
+            <div class="contact-badge-line">
+              <span class="pill pill-cyan">Direct Security Communication</span>
+            </div>
+            <h2 class="contact-headline">Ready to Bolster Your Security Posture</h2>
+            <p class="contact-subtext">
+              Actively available for <strong>Cybersecurity Analyst</strong>, <strong>SOC Analyst</strong>, and <strong>Security Operations Engineer</strong> roles in <strong>Dubai, UAE</strong> or remote internationally. Let's discuss threat mitigation and defense automation.
+            </p>
+
+            <div class="contact-links-list">
+              
+              <!-- Direct Email -->
+              <div class="contact-channel">
+                <div class="channel-icon cyan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="channel-body">
+                  <span class="channel-lbl">Direct Email</span>
+                  <a href="mailto:thasleemanasreen19@gmail.com" class="channel-val">thasleemanasreen19@gmail.com</a>
+                </div>
+                <button type="button" class="copy-channel-btn" data-copy="thasleemanasreen19@gmail.com" title="Copy email address">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+
+              <!-- Phone & WhatsApp -->
+              <div class="contact-channel">
+                <div class="channel-icon emerald">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="channel-body">
+                  <span class="channel-lbl">Phone &amp; WhatsApp</span>
+                  <a href="tel:+971558702460" class="channel-val">+971 558702460</a>
+                </div>
+                <button type="button" class="copy-channel-btn" data-copy="+971558702460" title="Copy phone number">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-channel">
+                <div class="channel-icon violet">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div class="channel-body">
+                  <span class="channel-lbl">Current Location</span>
+                  <span class="channel-val">Dubai, United Arab Emirates (Immediate Relocation / Local Join)</span>
+                </div>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="contact-channel">
+                <div class="channel-icon cyan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </div>
+                <div class="channel-body">
+                  <span class="channel-lbl">Professional Profile</span>
+                  <a href="https://www.linkedin.com/in/thasleema-nasreen-508a49288" target="_blank" rel="noopener noreferrer" class="channel-val link">linkedin.com/in/thasleema-nasreen &rarr;</a>
+                </div>
+              </div>
+
+              <!-- GitHub -->
+              <div class="contact-channel">
+                <div class="channel-icon emerald">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </div>
+                <div class="channel-body">
+                  <span class="channel-lbl">Security Repositories</span>
+                  <a href="https://github.com/Thasleema-Nasreen" target="_blank" rel="noopener noreferrer" class="channel-val link">github.com/Thasleema-Nasreen &rarr;</a>
+                </div>
+              </div>
+
+              <!-- CV Action Row -->
+              <div class="contact-channel cv-channel">
+                <div class="channel-icon rose">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div class="channel-body">
+                  <span class="channel-lbl">Curriculum Vitae</span>
+                  <div class="cv-button-pair">
+                    <button type="button" class="btn btn-cyber-primary btn-sm open-resume-btn">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <span>Preview CV</span>
+                    </button>
+                    <a href="assets/cv.pdf" target="_blank" download="Thasleema_Nasreen_Resume.pdf" class="btn btn-cyber-outline btn-sm">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Contact Right: Form -->
+          <div class="contact-form-col">
+            <h3 class="form-title">Send a Direct Security Message</h3>
+            <p class="form-desc">Inquire about SOC analyst openings, interview availability, or technical collaboration.</p>
+
+            <form id="contactForm" class="cyber-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="senderName" class="form-label">Your Name / Organization</label>
+                  <input type="text" id="senderName" class="cyber-input" placeholder="e.g. Elena Rostova / CyberSec UAE" required>
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail" class="form-label">Your Email</label>
+                  <input type="email" id="senderEmail" class="cyber-input" placeholder="e.g. elena@securitycorp.ae" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="messageSubject" class="form-label">Subject</label>
+                <input type="text" id="messageSubject" class="cyber-input" placeholder="Cybersecurity Analyst Role / Incident Response" required>
+              </div>
+
+              <div class="form-group">
+                <label for="messageBody" class="form-label">Message Details</label>
+                <textarea id="messageBody" class="cyber-textarea" placeholder="Hello Thasleema, we reviewed your Wazuh SIEM & HashiCorp Vault projects and would like to invite you for an interview..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-cyber-primary btn-submit">
+                <span>Dispatch Message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="cyber-footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">THASLEEMA NASREEN</span>
+          <span class="footer-sub">&bull; Cybersecurity Analyst &amp; Threat Detection Specialist</span>
+        </div>
+        <div class="footer-nav">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">2 Projects</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#sandbox">Sandbox</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Thasleema Nasreen. Dubai, UAE. Engineered with Zero-Trust Security &amp; Resilient Defenses.</p>
+        <div class="footer-status-pill">
+          <span class="pulse-indicator cyan"></span>
+          <span>SIEM &bull; FIM &bull; Vault &bull; SC-900</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DEEP-DIVE MODAL -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME PREVIEW & DOWNLOAD MODAL -->
+  <div class="modal-overlay" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="resume-dialog">
+      <div class="resume-modal-header">
+        <div class="resume-modal-title" id="resumeModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Curriculum Vitae &bull; Thasleema Nasreen</span>
+        </div>
+        <div class="resume-modal-actions">
+          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-cyber-outline btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <span>Open in Tab</span>
+          </a>
+          <a href="assets/cv.pdf" download="Thasleema_Nasreen_Resume.pdf" class="btn btn-cyber-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download PDF</span>
+          </a>
+          <button type="button" class="modal-close" id="resumeModalCloseBtn" aria-label="Close CV viewer">&times;</button>
+        </div>
+      </div>
+      <div class="resume-modal-body">
+        <iframe src="assets/cv.pdf#toolbar=1" class="resume-iframe" title="Resume of Thasleema Nasreen">
+          <p style="padding: 2rem; color: #fff; text-align: center;">
+            Your browser does not support inline PDF viewing.
+            <br><br>
+            <a href="assets/cv.pdf" target="_blank" class="btn btn-cyber-primary">Open PDF Directly</a>
+          </p>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="cyber-toast" id="cyberToast" role="status" aria-live="polite">
+    <div class="toast-icon" id="toastIcon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <span class="toast-text" id="toastText">Action completed successfully.</span>
+  </div>
+
+  <!-- Core JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

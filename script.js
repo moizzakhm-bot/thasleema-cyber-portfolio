@@ -1,0 +1,558 @@
+/**
+ * Thasleema Nasreen — Cybersecurity & SOC Portfolio JavaScript
+ * Interactive SOC Terminal, Threat Sandbox Simulator, Architecture Blueprints, Modals & Toast
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Navbar Scroll & Active Scrollspy
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+
+    // Scrollspy
+    let currentId = '';
+    const scrollPos = window.scrollY + 220;
+
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
+        currentId = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${currentId}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Mobile Menu Toggle
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 2. Interactive Architecture Switcher
+  const archTabs = document.querySelectorAll('.arch-tab-btn');
+  const archCanvases = document.querySelectorAll('.diagram-canvas');
+  const archTitle = document.getElementById('archTitle');
+  const archDescription = document.getElementById('archDescription');
+
+  const archData = {
+    'wazuh-flow': {
+      title: '1. Wazuh SIEM & File Integrity Monitoring (FIM) Data Pipeline',
+      desc: 'Windows Endpoint runs Wazuh Agent with syscheck enabled. Cryptographic file hashes and Windows Event logs stream over encrypted TLS to Wazuh Manager on Ubuntu Server, which evaluates rules and triggers high-severity alerts in the Wazuh Dashboard.'
+    },
+    'vault-flow': {
+      title: '2. HashiCorp Vault Dynamic PostgreSQL Credentials Workflow',
+      desc: 'Application services authenticate with Vault via token or AppRole. Vault evaluates HCL access policies and dynamically provisions a short-lived PostgreSQL role (e.g. v-app-temp-49102) with strict 1-hour TTL and automated revocation upon expiry.'
+    },
+    'zero-trust': {
+      title: '3. Zero-Trust Network Perimeter & Hardened Multi-Tier Architecture',
+      desc: 'External traffic is filtered through strict ingress firewall boundaries. System administration is restricted to SSH key-authenticated Bastion jump boxes and WireGuard VPN tunnels, while databases and SIEM collectors reside in isolated private subnets.'
+    }
+  };
+
+  archTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      archTabs.forEach(t => t.classList.remove('active'));
+      archCanvases.forEach(c => c.classList.remove('active'));
+
+      tab.classList.add('active');
+      const target = tab.getAttribute('data-target');
+      const activeCanvas = document.getElementById(`diagram-${target}`);
+      if (activeCanvas) activeCanvas.classList.add('active');
+
+      if (archData[target]) {
+        archTitle.textContent = archData[target].title;
+        archDescription.textContent = archData[target].desc;
+      }
+    });
+  });
+
+  // 3. Live Threat Detection & FIM Sandbox Simulator
+  const simBtns = document.querySelectorAll('.sim-btn');
+  const sandboxConsole = document.getElementById('sandboxConsole');
+  const sandboxTitle = document.getElementById('sandboxTitle');
+  const sandboxBadge = document.getElementById('sandboxBadge');
+
+  const simOutputs = {
+    'fim-modify': {
+      title: 'Event Monitor • Wazuh FIM Alert Feed [Unauthorized Modification]',
+      badge: 'ALERT LEVEL 7 (HIGH)',
+      content: `
+<div style="color: #ef4444; font-weight: bold; margin-bottom: 0.5rem;">[!] SECURITY ALERT: FILE INTEGRITY COMPROMISE DETECTED</div>
+<span style="color: #94a3b8;">Timestamp:</span> 2026-11-30T13:40:12.842Z
+<span style="color: #94a3b8;">Agent:</span> (001) - Windows-Endpoint-Prod (192.168.1.104)
+<span style="color: #94a3b8;">Monitored Path:</span> C:\\monitored_directory\\critical_config.conf
+<span style="color: #94a3b8;">Event Type:</span> Modified (syscheck)
+<span style="color: #94a3b8;">Rule ID:</span> 550 (Severity Level 7)
+<span style="color: #94a3b8;">Description:</span> Integrity checksum changed for monitored file.
+
+<div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(244,63,94,0.3);">
+  <span style="color: #64748b;">Previous SHA256:</span> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855<br>
+  <span style="color: #00f2fe;">New SHA256:</span>      9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08<br>
+  <span style="color: #fbbf24;">Diff Indicator:</span>  Size changed (+128 bytes) | Ownership: NT AUTHORITY\\SYSTEM
+</div>
+
+<span style="color: #34d399;">[✓] SOC Action:</span> Alert automatically dispatched to Wazuh Dashboard & ingested by correlation engine.
+`
+    },
+    'vault-request': {
+      title: 'Event Monitor • HashiCorp Vault Audit Log [Dynamic PostgreSQL Credential]',
+      badge: 'AUTH SUCCESS & LEASE ISSUED',
+      content: `
+<div style="color: #10b981; font-weight: bold; margin-bottom: 0.5rem;">[+] VAULT DYNAMIC LEASE GENERATED: POSTGRESQL ENGINE</div>
+<span style="color: #94a3b8;">Timestamp:</span> 2026-11-30T13:40:15.119Z
+<span style="color: #94a3b8;">Requester:</span> app-service-prod (Token: s.v3K891NmQx...)
+<span style="color: #94a3b8;">Policy Validated:</span> app-db-readonly-policy (Access Granted)
+<span style="color: #94a3b8;">Engine Path:</span> database/creds/readonly-role
+
+<div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(16,185,129,0.3);">
+  <span style="color: #00f2fe;">Lease ID:</span>       database/creds/readonly-role/h19f8a29b8c0...<br>
+  <span style="color: #34d399;">Generated User:</span> v-token-app-pg-48192a<br>
+  <span style="color: #fbbf24;">Ephemeral Pass:</span> 4k#8B9$mZ!2QpL9@<br>
+  <span style="color: #a78bfa;">Lease Duration:</span> 3600s (1 hour TTL - Renewable: false)
+</div>
+
+<span style="color: #34d399;">[✓] Zero Trust:</span> No permanent database password stored in code. Credential automatically revokes in 3600s.
+`
+    },
+    'fim-create': {
+      title: 'Event Monitor • Wazuh FIM Alert Feed [Unauthorized Drop]',
+      badge: 'ALERT LEVEL 7 (NEW FILE)',
+      content: `
+<div style="color: #f59e0b; font-weight: bold; margin-bottom: 0.5rem;">[!] ANOMALY: UNIDENTIFIED BINARY DROPPED IN MONITORED DIRECTORY</div>
+<span style="color: #94a3b8;">Timestamp:</span> 2026-11-30T13:40:19.401Z
+<span style="color: #94a3b8;">Agent:</span> (001) - Windows-Endpoint-Prod (192.168.1.104)
+<span style="color: #94a3b8;">Monitored Path:</span> C:\\monitored_directory\\unknown_payload.exe
+<span style="color: #94a3b8;">Event Type:</span> Added (syscheck)
+<span style="color: #94a3b8;">Rule ID:</span> 554 (Severity Level 7)
+<span style="color: #94a3b8;">Description:</span> File added to the system directory.
+
+<div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 6px; margin: 0.75rem 0; border: 1px solid rgba(245,158,11,0.3);">
+  <span style="color: #64748b;">File Size:</span>      42,896 bytes<br>
+  <span style="color: #00f2fe;">SHA256:</span>         7d4b2e847c50a312e09ff7b8d4c6792341209b5ac1542f8832a874b899d21c33<br>
+  <span style="color: #ef4444;">Process Context:</span> Unknown parent process invocation via cmd.exe
+</div>
+
+<span style="color: #34d399;">[✓] Mitigation:</span> Incident logged. Hash queued for reputation analysis against VirusTotal / threat intelligence.
+`
+    }
+  };
+
+  function renderSimulation(simKey) {
+    const data = simOutputs[simKey];
+    if (!data) return;
+    sandboxTitle.textContent = data.title;
+    sandboxBadge.textContent = data.badge;
+    sandboxConsole.innerHTML = data.content;
+  }
+
+  simBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      simBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const simKey = btn.getAttribute('data-sim');
+      renderSimulation(simKey);
+    });
+  });
+
+  // Initial simulation render
+  renderSimulation('fim-modify');
+
+  // 4. Interactive SOC Security Terminal CLI
+  const terminalInput = document.getElementById('terminalInput');
+  const terminalOutput = document.getElementById('terminalOutput');
+  const terminalScreen = document.getElementById('terminalScreen');
+  const tchips = document.querySelectorAll('.tchip');
+
+  const cliCommands = {
+    'help': `
+<div class="tline"><span class="t-cyan">Available SOC Commands:</span></div>
+<div class="tline">  • <span class="t-command">wazuh</span>     : View Wazuh SIEM server deployment & FIM configurations</div>
+<div class="tline">  • <span class="t-command">vault</span>     : Inspect HashiCorp Vault dynamic database credentials setup</div>
+<div class="tline">  • <span class="t-command">fim-test</span>  : Simulate a real-time unauthorized file tampering check</div>
+<div class="tline">  • <span class="t-command">sc900</span>     : Verify Microsoft SC-900 Security Certification credentials</div>
+<div class="tline">  • <span class="t-command">skills</span>    : Display comprehensive cybersecurity defensive matrix</div>
+<div class="tline">  • <span class="t-command">status</span>    : Check current employment availability & Dubai location</div>
+<div class="tline">  • <span class="t-command">contact</span>   : View direct contact channels (Email, Phone, LinkedIn)</div>
+<div class="tline">  • <span class="t-command">cv</span>        : Open and download verified Curriculum Vitae (PDF)</div>
+<div class="tline">  • <span class="t-command">clear</span>     : Clear terminal console screen</div>
+`,
+    'wazuh': `
+<div class="tline"><span class="t-emerald">[+] WAZUH SIEM ARCHITECTURE & FIM SPECS:</span></div>
+<div class="tline">• Manager Node     : Ubuntu Server (Wazuh Manager 4.x + Wazuh Indexer)</div>
+<div class="tline">• Agent Node       : Windows Endpoint (Wazuh Agent with syscheck active)</div>
+<div class="tline">• Monitored Scope  : Real-time file integrity tracking on sensitive directories</div>
+<div class="tline">• Checksum Hash    : SHA-256 and MD5 cryptographic baselines</div>
+<div class="tline">• Alert Rules      : Rule ID 550 (Modified), Rule ID 554 (Added), Level 7 alerts</div>
+<div class="tline">• Public Repo      : <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" style="color:#00f2fe;text-decoration:underline;">github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring</a></div>
+`,
+    'vault': `
+<div class="tline"><span class="t-emerald">[+] HASHICORP VAULT CENTRALIZED SECRETS MANAGEMENT:</span></div>
+<div class="tline">• Engine Type      : Dynamic Database Secrets Engine (PostgreSQL)</div>
+<div class="tline">• Access Control   : HCL Access Control Lists (ACLs) & token policies</div>
+<div class="tline">• Credential Scope : Ephemeral database users provisioned on-demand</div>
+<div class="tline">• TTL Expiration   : 1-hour lease duration with automated database role revocation</div>
+<div class="tline">• Security Gain    : Eliminates 100% of static, hardcoded passwords in configurations</div>
+`,
+    'fim-test': `
+<div class="tline"><span class="t-rose">[!] INITIATING SIMULATED FILE TAMPER TEST:</span></div>
+<div class="tline">1. Target file updated: C:\\monitored_directory\\app_env.conf</div>
+<div class="tline">2. Wazuh Agent recalculates SHA256: d5a7a9... (Mismatch with baseline)</div>
+<div class="tline">3. Event sent via TLS port 1514 to Ubuntu Wazuh Server</div>
+<div class="tline">4. Triggering Rule ID 550 [Severity 7: Integrity checksum changed]</div>
+<div class="tline"><span class="t-emerald">[✓] Alert indexed and dispatched to SOC Wazuh Dashboard.</span></div>
+`,
+    'sc900': `
+<div class="tline"><span class="t-emerald">[+] MICROSOFT CERTIFIED CREDENTIAL:</span></div>
+<div class="tline">• Certification    : Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</div>
+<div class="tline">• Validation Areas : Zero Trust, Threat Protection, IAM & Microsoft Entra, Cloud Governance</div>
+<div class="tline">• Status           : Active & Verified</div>
+`,
+    'skills': `
+<div class="tline"><span class="t-cyan">[+] CORE CYBERSECURITY COMPETENCIES:</span></div>
+<div class="tline">• SIEM & EDR       : Wazuh Manager & Agent, Sysmon, Windows Event Logs, FIM (syscheck)</div>
+<div class="tline">• Secrets & Auth   : HashiCorp Vault, Dynamic Database Credentials, ACL Policies, IAM</div>
+<div class="tline">• System Defense   : Linux (Ubuntu) Hardening, Bastion Jump Hosts, WireGuard VPN, Nginx TLS</div>
+<div class="tline">• Scripting & SOC  : Bash automation, Python for security scripts, Regex log decoders</div>
+`,
+    'status': `
+<div class="tline"><span class="t-cyan">[*] CANDIDATE AVAILABILITY:</span></div>
+<div class="tline">• Candidate        : Thasleema Nasreen (Cybersecurity Analyst)</div>
+<div class="tline">• Location         : Dubai, United Arab Emirates</div>
+<div class="tline">• Notice Period    : Immediate Join</div>
+<div class="tline">• Target Roles     : SOC Analyst, Cybersecurity Analyst, Security Operations Engineer</div>
+`,
+    'contact': `
+<div class="tline"><span class="t-cyan">[*] DIRECT CONTACT CHANNELS:</span></div>
+<div class="tline">• Email            : <a href="mailto:thasleemanasreen19@gmail.com" style="color:#00f2fe;">thasleemanasreen19@gmail.com</a></div>
+<div class="tline">• Phone / WhatsApp : <a href="tel:+971558702460" style="color:#00f2fe;">+971 558702460</a></div>
+<div class="tline">• LinkedIn         : <a href="https://www.linkedin.com/in/thasleema-nasreen-508a49288" target="_blank" style="color:#00f2fe;">linkedin.com/in/thasleema-nasreen-508a49288</a></div>
+<div class="tline">• GitHub           : <a href="https://github.com/Thasleema-Nasreen" target="_blank" style="color:#00f2fe;">github.com/Thasleema-Nasreen</a></div>
+`,
+    'cv': `
+<div class="tline"><span class="t-emerald">[+] Triggering CV Preview...</span></div>
+`
+  };
+
+  function executeCliCommand(rawCmd) {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
+
+    // Echo command
+    const echoLine = document.createElement('div');
+    echoLine.className = 'tline';
+    echoLine.innerHTML = `<span class="t-prompt">thasleema@sec-ops:~$</span> <span style="color:#ffffff;">${escapeHtml(cmd)}</span>`;
+    terminalOutput.appendChild(echoLine);
+
+    if (cmd === 'clear') {
+      terminalOutput.innerHTML = '';
+      return;
+    }
+
+    if (cmd === 'cv') {
+      openResumeModal();
+    }
+
+    if (cliCommands[cmd]) {
+      const responseLine = document.createElement('div');
+      responseLine.innerHTML = cliCommands[cmd];
+      terminalOutput.appendChild(responseLine);
+    } else {
+      const errorLine = document.createElement('div');
+      errorLine.className = 'tline';
+      errorLine.innerHTML = `<span class="t-rose">command not found: ${escapeHtml(cmd)}</span>. Type <span class="t-command">help</span> for available commands.`;
+      terminalOutput.appendChild(errorLine);
+    }
+
+    // Scroll to bottom
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  if (terminalInput) {
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = terminalInput.value;
+        terminalInput.value = '';
+        executeCliCommand(cmd);
+      }
+    });
+  }
+
+  tチップClick:
+  tchips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const cmd = chip.getAttribute('data-cmd');
+      if (cmd) executeCliCommand(cmd);
+    });
+  });
+
+  // 5. Project Deep-Dive Modal
+  const projectModal = document.getElementById('projectModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalBody = document.getElementById('modalBody');
+  const inspectBtns = document.querySelectorAll('.inspect-project-btn');
+
+  const projectDetails = {
+    'wazuh': {
+      title: 'Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh',
+      subtitle: 'SOC Operations • Endpoint Threat Monitoring • Real-Time File Integrity Monitoring (FIM)',
+      html: `
+<div style="margin-bottom: 1.5rem;">
+  <span class="pill pill-cyan" style="margin-bottom: 0.5rem;">SOC Implementation</span>
+  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized SIEM Deployment & Endpoint Threat Detection Using Wazuh</h2>
+  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #00f2fe;">Ubuntu Server SIEM Hub &bull; Windows Endpoint Agent &bull; Real-Time FIM</div>
+</div>
+
+<p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
+  This project establishes an enterprise-grade threat monitoring foundation using <strong>Wazuh SIEM</strong>. The architecture decouples data ingestion and threat correlation by running a dedicated Wazuh Manager on an Ubuntu Server while actively monitoring Windows endpoints using the Wazuh Agent.
+</p>
+
+<div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(0,242,254,0.2); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
+  <h4 style="color: #00f2fe; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
+  <ul style="list-style: none; color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">
+    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">1. Centralized Wazuh Manager Deployment:</strong> Installed and configured Wazuh SIEM components (Wazuh Server, Filebeat, and Wazuh Indexer) on Ubuntu Server to serve as the unified security analysis cluster.</li>
+    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">2. Windows Endpoint Integration:</strong> Enrolled a Windows workstation endpoint using the Wazuh Agent over encrypted TLS (Port 1514). Integrated Windows Event Channels and Sysmon logs to detect malicious process spawns and suspicious network sockets.</li>
+    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">3. Real-Time File Integrity Monitoring (FIM):</strong> Enabled Wazuh's <code>syscheck</code> module configured with real-time auditing on targeted directories. Configured cryptographic checksum verification (SHA-256 and MD5) to immediately detect and flag unauthorized file creation, modification, or deletion.</li>
+  </ul>
+</div>
+
+<div style="margin-bottom: 1.75rem;">
+  <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Configuration Snippet (ossec.conf FIM Block):</h4>
+  <pre style="background: #020617; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; color: #a5f3fc; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
+&lt;!-- File Integrity Monitoring Configuration --&gt;
+&lt;syscheck&gt;
+  &lt;disabled&gt;no&lt;/disabled&gt;
+  &lt;frequency&gt;300&lt;/frequency&gt;
+  &lt;scan_on_start&gt;yes&lt;/scan_on_start&gt;
+
+  &lt;!-- Monitored Directory with Real-time & Checksums --&gt;
+  &lt;directories realtime="yes" check_all="yes" report_changes="yes"&gt;
+    C:\\monitored_directory
+  &lt;/directories&gt;
+  
+  &lt;!-- Alert Rules: Rule 550 (Modifications), Rule 554 (Additions) --&gt;
+&lt;/syscheck&gt;
+  </pre>
+</div>
+
+<div style="background: rgba(0,242,254,0.06); border-left: 3px solid #00f2fe; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
+  <strong style="color: #00f2fe;">Threat Hunting Outcome:</strong>
+  <p style="color: #cbd5e1; font-size: 0.88rem; margin-top: 0.25rem;">
+    Simulated attacks (tampering with configuration files and dropping malicious batch scripts) instantly generated high-severity alerts (Level 7) in the Wazuh Dashboard, providing forensic details such as user SID, file hash diffs, and exact timestamps.
+  </p>
+</div>
+
+<div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+  <a href="https://github.com/Thasleema-Nasreen/Wazuh-SIEM-Endpoint-Threat-Monitoring/tree/main/wazuh-siem-file-integrity-monitoring" target="_blank" rel="noopener noreferrer" class="btn btn-cyber-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+    <span>Explore GitHub Repository &rarr;</span>
+  </a>
+</div>
+`
+    },
+    'vault': {
+      title: 'Centralized Secrets Management & Dynamic Credentials',
+      subtitle: 'DevSecOps • HashiCorp Vault • Dynamic Database Credentials • Zero Trust Architecture',
+      html: `
+<div style="margin-bottom: 1.5rem;">
+  <span class="pill pill-emerald" style="margin-bottom: 0.5rem;">DevSecOps Architecture</span>
+  <h2 style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Centralized Secrets Management &amp; Dynamic Credentials</h2>
+  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #10b981;">HashiCorp Vault &bull; PostgreSQL Secrets Engine &bull; Ephemeral Leases</div>
+</div>
+
+<p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
+  Eliminated the critical vulnerability of static credentials stored in code repositories and configuration files by implementing a centralized <strong>HashiCorp Vault</strong> secrets management infrastructure. The system provisions dynamic, ephemeral credentials for PostgreSQL with granular access policies and automatic lease revocation.
+</p>
+
+<div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem;">
+  <h4 style="color: #10b981; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Key Architecture Deliverables:</h4>
+  <ul style="list-style: none; color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">
+    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">1. Centralized Vault Secrets Store:</strong> Deployed HashiCorp Vault to securely store app secrets and avoid keeping sensitive credentials directly in application configurations or environment files.</li>
+    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">2. Granular Auth & Access Policies:</strong> Implemented user authentication and access policies (HCL ACLs) to control who and what applications could access stored secrets based on authenticated identity.</li>
+    <li style="margin-bottom: 0.5rem;"><strong style="color: #fff;">3. Dynamic PostgreSQL Credentials:</strong> Integrated PostgreSQL with Vault to generate temporary database credentials on-demand, reducing reliance on permanent database passwords.</li>
+  </ul>
+</div>
+
+<div style="margin-bottom: 1.75rem;">
+  <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Vault Database Role & HCL ACL Policy:</h4>
+  <pre style="background: #020617; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; color: #a7f3d0; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto;">
+# 1. Configure Vault Database Role with SQL Creation Statement
+vault write database/roles/readonly-role \\
+    db_name=postgresql \\
+    creation_statements="CREATE ROLE \\"{{name}}\\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'; \\
+    GRANT SELECT ON ALL TABLES IN SCHEMA public TO \\"{{name}}\\";" \\
+    default_ttl="1h" \\
+    max_ttl="24h"
+
+# 2. Strict Least-Privilege Policy for Application Service
+path "database/creds/readonly-role" {
+  capabilities = ["read"]
+}
+  </pre>
+</div>
+
+<div style="background: rgba(16,185,129,0.06); border-left: 3px solid #10b981; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
+  <strong style="color: #10b981;">Security Posture Enhancement:</strong>
+  <p style="color: #cbd5e1; font-size: 0.88rem; margin-top: 0.25rem;">
+    Applications query Vault dynamically for credentials. When the 1-hour lease expires without renewal, Vault executes the revocation query on PostgreSQL, completely eradicating persistent credential exposure from the infrastructure.
+  </p>
+</div>
+
+<div class="note-pill" style="font-size: 0.88rem; color: #94a3b8;">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+  <span>Core architecture live &bull; Extensible for additional project deep-dive specifications soon</span>
+</div>
+`
+    }
+  };
+
+  function openProjectModal(key) {
+    if (!projectDetails[key]) return;
+    modalBody.innerHTML = projectDetails[key].html;
+    projectModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    projectModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  inspectBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pKey = btn.getAttribute('data-project');
+      openProjectModal(pKey);
+    });
+  });
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeProjectModal);
+  }
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+  }
+
+  // 6. Resume / CV Modal
+  const resumeModal = document.getElementById('resumeModal');
+  const resumeCloseBtn = document.getElementById('resumeModalCloseBtn');
+  const openResumeBtns = document.querySelectorAll('.open-resume-btn');
+
+  function openResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  openResumeBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openResumeModal();
+    });
+  });
+
+  if (resumeCloseBtn) {
+    resumeCloseBtn.addEventListener('click', closeResumeModal);
+  }
+  if (resumeModal) {
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+  }
+
+  // Escape key closes modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeProjectModal();
+      closeResumeModal();
+    }
+  });
+
+  // 7. Toast Notification Utility
+  const cyberToast = document.getElementById('cyberToast');
+  const toastText = document.getElementById('toastText');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!cyberToast || !toastText) return;
+    toastText.textContent = message;
+    cyberToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      cyberToast.classList.remove('show');
+    }, 3500);
+  }
+
+  // 8. Clipboard Copy Buttons
+  const copyButtons = document.querySelectorAll('.copy-channel-btn');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      if (textToCopy) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast(`Copied to clipboard: ${textToCopy}`);
+        }).catch(() => {
+          showToast(`Selected: ${textToCopy}`);
+        });
+      }
+    });
+  });
+
+  // 9. Contact Form Submission
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value;
+      const email = document.getElementById('senderEmail').value;
+      const subject = document.getElementById('messageSubject').value;
+      const message = document.getElementById('messageBody').value;
+
+      showToast(`Thank you, ${name}! Your security message has been dispatched.`);
+      
+      // Construct mailto fallback
+      const mailtoUrl = `mailto:thasleemanasreen19@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+      setTimeout(() => {
+        window.location.href = mailtoUrl;
+      }, 1000);
+
+      contactForm.reset();
+    });
+  }
+
+  // Escape HTML helper
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+});
