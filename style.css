@@ -554,30 +554,6 @@ body {
   border: 1px solid rgba(0, 242, 254, 0.3);
   box-shadow: 0 0 35px rgba(0, 242, 254, 0.18);
 }
-.portrait-scan-overlay {
-  position: absolute;
-  inset: 1.25rem;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  z-index: 2;
-}
-.scan-beam {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, #00f2fe, transparent);
-  box-shadow: 0 0 15px #00f2fe;
-  animation: scan-move 4s ease-in-out infinite;
-}
-@keyframes scan-move {
-  0% { top: 0%; opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { top: 98%; opacity: 0; }
-}
 
 .portrait-img-box {
   position: relative;
